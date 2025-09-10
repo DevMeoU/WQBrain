@@ -1,0 +1,595 @@
+{
+  "timestamp": 1755955832,
+  "date": "20250823",
+  "region": "USA",
+  "batch_size": 15,
+  "hybridization_rate": 0.5,
+  "validation": {
+    "total_strategies": 15,
+    "valid_strategies": 12,
+    "invalid_strategies": 3,
+    "hybrid_strategies": 7,
+    "success_rate": 0.8,
+    "meets_quality_threshold": true,
+    "quality_score": 0.829
+  },
+  "strategies": [
+    {
+      "natural_spec": "Mean reversion strategy using z-score normalization for entry signals.",
+      "fast_expression": "regression_neut(ts_sum(news_all_vwap), zscore(news_dividend_yield))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "delay": 1,
+          "neutralization": "None",
+          "decay": 0,
+          "truncation": 0.01,
+          "pasteurization": true,
+          "unit_handling": "Shares",
+          "nan_handling": "Exclude"
+        },
+        "generation": "AI-hybrid",
+        "constraints": {
+          "max_position": 0.05,
+          "max_turnover": 1.0,
+          "min_holding_period": 1
+        },
+        "expected_behavior": "Mean reversion with contrarian signals",
+        "risk_notes": "Division without protection against zero values",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": []
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "parent_concepts": [
+          "liquidity",
+          "value"
+        ],
+        "hybridization_method": "correlation_neutralized",
+        "complexity_added": false
+      }
+    },
+    {
+      "natural_spec": "Quantitative strategy combining multiple market factors for alpha generation.",
+      "fast_expression": "group_neutralize(regression_neut(normalize(news_pe_ratio), ts_rank(anl4_basicconafv110_low, 10)), sector)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "delay": 1,
+          "neutralization": "None",
+          "decay": 0,
+          "truncation": 0.01,
+          "pasteurization": true,
+          "unit_handling": "Shares",
+          "nan_handling": "Exclude"
+        },
+        "generation": "AI-hybrid",
+        "constraints": {
+          "max_position": 0.05,
+          "max_turnover": 1.0,
+          "min_holding_period": 1
+        },
+        "expected_behavior": "Cross-sectional ranking strategy",
+        "risk_notes": "Low risk profile detected",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": []
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "parent_concepts": [
+          "value",
+          "momentum"
+        ],
+        "hybridization_method": "correlation_neutralized",
+        "complexity_added": false
+      }
+    },
+    {
+      "natural_spec": "Quantitative strategy combining multiple market factors for alpha generation.",
+      "fast_expression": "rank(ts_rank(news_eod_close, 10))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "delay": 1,
+          "neutralization": "None",
+          "decay": 0,
+          "truncation": 0.01,
+          "pasteurization": true,
+          "unit_handling": "Shares",
+          "nan_handling": "Exclude"
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "max_position": 0.05,
+          "max_turnover": 1.0,
+          "min_holding_period": 1
+        },
+        "expected_behavior": "Cross-sectional ranking strategy",
+        "risk_notes": "Low risk profile detected",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": []
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "momentum",
+        "complexity_added": false
+      }
+    },
+    {
+      "natural_spec": "Quantitative strategy combining multiple market factors for alpha generation.",
+      "fast_expression": "winsorize(subtract(rank(news_pe_ratio), ts_decay_linear(ts_sum(news_all_vwap), 10)), 3)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "delay": 1,
+          "neutralization": "None",
+          "decay": 0,
+          "truncation": 0.01,
+          "pasteurization": true,
+          "unit_handling": "Shares",
+          "nan_handling": "Exclude"
+        },
+        "generation": "AI-hybrid",
+        "constraints": {
+          "max_position": 0.05,
+          "max_turnover": 1.0,
+          "min_holding_period": 1
+        },
+        "expected_behavior": "Cross-sectional ranking strategy",
+        "risk_notes": "Low risk profile detected",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": []
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "parent_concepts": [
+          "liquidity",
+          "value"
+        ],
+        "hybridization_method": "momentum_mean_reversion",
+        "complexity_added": true
+      }
+    },
+    {
+      "natural_spec": "Mean reversion strategy using z-score normalization for entry signals.",
+      "fast_expression": "subtract(ts_sum(news_all_vwap), ts_decay_linear(zscore(news_eod_close), 10))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "delay": 1,
+          "neutralization": "None",
+          "decay": 0,
+          "truncation": 0.01,
+          "pasteurization": true,
+          "unit_handling": "Shares",
+          "nan_handling": "Exclude"
+        },
+        "generation": "AI-hybrid",
+        "constraints": {
+          "max_position": 0.05,
+          "max_turnover": 1.0,
+          "min_holding_period": 1
+        },
+        "expected_behavior": "Mean reversion with contrarian signals",
+        "risk_notes": "Low risk profile detected",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": []
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "parent_concepts": [
+          "mean_reversion",
+          "liquidity"
+        ],
+        "hybridization_method": "momentum_mean_reversion",
+        "complexity_added": true
+      }
+    },
+    {
+      "natural_spec": "Ranking US stocks based on short-term price momentum over 20 days, this strategy captures swift trends and market reversals, providing a timely gauge of market sentiment.",
+      "fast_expression": "rank(ts_delta(mdl77_2dv_currroe, 20))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "delay": 1,
+          "neutralization": "None",
+          "decay": 0,
+          "truncation": 0.01,
+          "pasteurization": true,
+          "unit_handling": "Shares",
+          "nan_handling": "Exclude"
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "max_position": 0.05,
+          "max_turnover": 1.0,
+          "min_holding_period": 1
+        },
+        "expected_behavior": "Momentum-based with trend following characteristics",
+        "risk_notes": "Low risk profile detected",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": []
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "quality",
+        "complexity_added": false
+      }
+    },
+    {
+      "natural_spec": "Mean reversion strategy using z-score normalization for entry signals.",
+      "fast_expression": "divide(ts_rank(anl4_basicconafv110_high, 10), add(zscore(mdl77_2mqf_yoychgroa), 1))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "delay": 1,
+          "neutralization": "None",
+          "decay": 0,
+          "truncation": 0.01,
+          "pasteurization": true,
+          "unit_handling": "Shares",
+          "nan_handling": "Exclude"
+        },
+        "generation": "AI-hybrid",
+        "constraints": {
+          "max_position": 0.05,
+          "max_turnover": 1.0,
+          "min_holding_period": 1
+        },
+        "expected_behavior": "Mean reversion with contrarian signals",
+        "risk_notes": "Low risk profile detected",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": []
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "parent_concepts": [
+          "volatility",
+          "quality"
+        ],
+        "hybridization_method": "ratio",
+        "complexity_added": false
+      }
+    },
+    {
+      "natural_spec": "Quantitative strategy combining multiple market factors for alpha generation.",
+      "fast_expression": "ts_decay_linear(rank(inventory_turnover), 20)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "delay": 1,
+          "neutralization": "None",
+          "decay": 0,
+          "truncation": 0.01,
+          "pasteurization": true,
+          "unit_handling": "Shares",
+          "nan_handling": "Exclude"
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "max_position": 0.05,
+          "max_turnover": 1.0,
+          "min_holding_period": 1
+        },
+        "expected_behavior": "Cross-sectional ranking strategy",
+        "risk_notes": "Low risk profile detected",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": []
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "liquidity",
+        "complexity_added": false
+      }
+    },
+    {
+      "natural_spec": "This strategy captures contrarian opportunities in the US market by identifying stocks with high social volume momentum that are likely to mean-revert over the short-term, while incorporating news-driven volatility signals to refine entry points.",
+      "fast_expression": "trade_when(rank(ts_mean(snt_social_volume)) > 0.5, ts_mean(snt_social_volume), ts_regression(news_close_vol))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "delay": 1,
+          "neutralization": "None",
+          "decay": 0,
+          "truncation": 0.01,
+          "pasteurization": true,
+          "unit_handling": "Shares",
+          "nan_handling": "Exclude"
+        },
+        "generation": "AI-hybrid",
+        "constraints": {
+          "max_position": 0.05,
+          "max_turnover": 1.0,
+          "min_holding_period": 1
+        },
+        "expected_behavior": "Mean reversion with contrarian signals",
+        "risk_notes": "Low risk profile detected",
+        "validation": {
+          "syntax_ok": false,
+          "issues": [
+            "Forbidden pattern detected: \\.\\w+"
+          ],
+          "warnings": [
+            "Potentially invalid field: ts_mean",
+            "Potentially invalid field: ts_mean"
+          ]
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "parent_concepts": [
+          "liquidity",
+          "momentum"
+        ],
+        "hybridization_method": "conditional",
+        "complexity_added": true
+      }
+    },
+    {
+      "natural_spec": "Captures short-term price momentum over 10-day periods in US stocks, following trends and identifying opportunities as news-driven market sentiments shift.",
+      "fast_expression": "ts_returns(news_all_vwap, 10)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "delay": 1,
+          "neutralization": "None",
+          "decay": 0,
+          "truncation": 0.01,
+          "pasteurization": true,
+          "unit_handling": "Shares",
+          "nan_handling": "Exclude"
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "max_position": 0.05,
+          "max_turnover": 1.0,
+          "min_holding_period": 1
+        },
+        "expected_behavior": "Momentum-based with trend following characteristics",
+        "risk_notes": "Low risk profile detected",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": []
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "momentum",
+        "complexity_added": false
+      }
+    },
+    {
+      "natural_spec": "Quantitative strategy combining multiple market factors for alpha generation.",
+      "fast_expression": "rank(rank(news_dividend_yield))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "delay": 1,
+          "neutralization": "None",
+          "decay": 0,
+          "truncation": 0.01,
+          "pasteurization": true,
+          "unit_handling": "Shares",
+          "nan_handling": "Exclude"
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "max_position": 0.05,
+          "max_turnover": 1.0,
+          "min_holding_period": 1
+        },
+        "expected_behavior": "Cross-sectional ranking strategy",
+        "risk_notes": "Division without protection against zero values",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": []
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "value",
+        "complexity_added": false
+      }
+    },
+    {
+      "natural_spec": "Long-term volatility ranking strategy that identifies undervalued companies with stable profitability, as measured by their low standard deviation of annual cash flow margins over the past year, with the expectation of mean reversion in the US equity market.",
+      "fast_expression": "rank(std_dev(anl4_basicconafv110_low))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "delay": 1,
+          "neutralization": "None",
+          "decay": 0,
+          "truncation": 0.01,
+          "pasteurization": true,
+          "unit_handling": "Shares",
+          "nan_handling": "Exclude"
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "max_position": 0.05,
+          "max_turnover": 1.0,
+          "min_holding_period": 1
+        },
+        "expected_behavior": "Cross-sectional ranking strategy",
+        "risk_notes": "Low risk profile detected",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": []
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "volatility",
+        "complexity_added": true
+      }
+    },
+    {
+      "natural_spec": "This alpha strategy combines a 45% weighting on short-term volume trends with a 55% weighting on news-driven price volatility, capturing intraday market sentiment and positioning signals.",
+      "fast_expression": "add(multiply(ts_sum(volume), 0.45), multiply(ts_av_diff(news_close_vol), 0.55))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "delay": 1,
+          "neutralization": "None",
+          "decay": 0,
+          "truncation": 0.01,
+          "pasteurization": true,
+          "unit_handling": "Shares",
+          "nan_handling": "Exclude"
+        },
+        "generation": "AI-hybrid",
+        "constraints": {
+          "max_position": 0.05,
+          "max_turnover": 1.0,
+          "min_holding_period": 1
+        },
+        "expected_behavior": "Volatility-based strategy",
+        "risk_notes": "Low risk profile detected",
+        "validation": {
+          "syntax_ok": false,
+          "issues": [
+            "Forbidden pattern detected: \\.\\w+"
+          ],
+          "warnings": []
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "parent_concepts": [
+          "liquidity",
+          "mean_reversion"
+        ],
+        "hybridization_method": "linear_combination",
+        "complexity_added": false
+      }
+    },
+    {
+      "natural_spec": "This strategy captures contrarian buy and sell signals based on deviations from the mean of a short-term average directionality index in US equities, expecting mean reversion over the short term.",
+      "fast_expression": "zscore(std_dev(anl4_adxqfv110_low))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "delay": 1,
+          "neutralization": "None",
+          "decay": 0,
+          "truncation": 0.01,
+          "pasteurization": true,
+          "unit_handling": "Shares",
+          "nan_handling": "Exclude"
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "max_position": 0.05,
+          "max_turnover": 1.0,
+          "min_holding_period": 1
+        },
+        "expected_behavior": "Mean reversion with contrarian signals",
+        "risk_notes": "Low risk profile detected",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": []
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "volatility",
+        "complexity_added": true
+      }
+    },
+    {
+      "natural_spec": "Ranking US stocks by their relative trading volume, this strategy identifies winners and losers based on short-term (20-day) volume trends, normalized by volatility to capture fleeting market sentiment shifts.",
+      "fast_expression": "divide(rank(volume), add(ts_std_dev(rank(volume), 20), 0.01))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "delay": 1,
+          "neutralization": "None",
+          "decay": 0,
+          "truncation": 0.01,
+          "pasteurization": true,
+          "unit_handling": "Shares",
+          "nan_handling": "Exclude"
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "max_position": 0.05,
+          "max_turnover": 1.0,
+          "min_holding_period": 1
+        },
+        "expected_behavior": "Cross-sectional ranking strategy",
+        "risk_notes": "Low risk profile detected",
+        "validation": {
+          "syntax_ok": false,
+          "issues": [
+            "Forbidden pattern detected: \\.\\w+"
+          ],
+          "warnings": []
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "liquidity",
+        "complexity_added": false
+      }
+    }
+  ]
+}

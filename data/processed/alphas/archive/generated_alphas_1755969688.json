@@ -1,0 +1,192 @@
+[
+  {
+    "alpha_id": "ai_generated_001",
+    "natural_spec": "20‑day price momentum with linear decay",
+    "fast_expression": "rank(decay_linear(ts_rank(delta(close,1),20),9))",
+    "metadata": {
+      "region": "USA",
+      "universe": "TOP3000",
+      "instrument_type": "Equity",
+      "config": {
+        "lookback": 20,
+        "decay": 9,
+        "neutralization": "industry"
+      },
+      "generation": "AI-mixed",
+      "constraints": {
+        "whitelist_only": true
+      },
+      "expected_behavior": "Longs stocks with recent positive price changes; shorts the rest, exploiting short‑term momentum.",
+      "risk_notes": "May underperform in sideways markets; sensitive to noise and transaction costs.",
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    "generation_info": {
+      "type": "base_strategy",
+      "concept": "momentum",
+      "complexity_added": true,
+      "worldquant_format": true
+    },
+    "sim_settings": {
+      "neutralization": "industry",
+      "decay": 9,
+      "weighting": "scale",
+      "universe": "TOP3000"
+    }
+  },
+  {
+    "alpha_id": "ai_generated_002",
+    "natural_spec": "Mean‑reversion around 10‑day price average",
+    "fast_expression": "rank(-decay_linear(ts_rank(abs(close - ts_mean(close,10)),10),4))",
+    "metadata": {
+      "region": "USA",
+      "universe": "TOP3000",
+      "instrument_type": "Equity",
+      "config": {
+        "lookback": 10,
+        "decay": 4,
+        "neutralization": "industry"
+      },
+      "generation": "AI-mixed",
+      "constraints": {
+        "whitelist_only": true
+      },
+      "expected_behavior": "Buys stocks that have fallen below their 10‑day average price, betting on a bounce back.",
+      "risk_notes": "Can be whipsawed in strong trends; relies on the assumption of price mean‑reversion.",
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    "generation_info": {
+      "type": "base_strategy",
+      "concept": "mean_reversion",
+      "complexity_added": true,
+      "worldquant_format": true
+    },
+    "sim_settings": {
+      "neutralization": "industry",
+      "decay": 4,
+      "weighting": "scale",
+      "universe": "TOP3000"
+    }
+  },
+  {
+    "alpha_id": "ai_generated_003",
+    "natural_spec": "Low recent volatility using returns stddev",
+    "fast_expression": "rank(decay_linear(ts_rank(ts_stddev(returns,20),20),6))",
+    "metadata": {
+      "region": "USA",
+      "universe": "TOP3000",
+      "instrument_type": "Equity",
+      "config": {
+        "lookback": 20,
+        "decay": 6,
+        "neutralization": "market"
+      },
+      "generation": "AI-mixed",
+      "constraints": {
+        "whitelist_only": true
+      },
+      "expected_behavior": "Ranks higher securities with lower 20‑day return volatility, aiming for smoother performance.",
+      "risk_notes": "May miss upside during high‑volatility breakout phases; exposure to market‑wide volatility spikes.",
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    "generation_info": {
+      "type": "base_strategy",
+      "concept": "volatility",
+      "complexity_added": true,
+      "worldquant_format": true
+    },
+    "sim_settings": {
+      "neutralization": "market",
+      "decay": 6,
+      "weighting": "scale",
+      "universe": "TOP3000"
+    }
+  },
+  {
+    "alpha_id": "ai_generated_004",
+    "natural_spec": "Hybrid of price momentum and low volatility via correlation",
+    "fast_expression": "rank(decay_linear(correlation(delta(close,1), ts_stddev(returns,20),20),6))",
+    "metadata": {
+      "region": "USA",
+      "universe": "TOP3000",
+      "instrument_type": "Equity",
+      "config": {
+        "lookback": 20,
+        "decay": 6,
+        "neutralization": "industry"
+      },
+      "generation": "AI-mixed",
+      "constraints": {
+        "whitelist_only": true
+      },
+      "expected_behavior": "Prefers stocks where recent price gains are correlated with low recent volatility, combining momentum and risk‑adjusted signals.",
+      "risk_notes": "Correlation can be noisy; mixed signals may lead to occasional false positives.",
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    "generation_info": {
+      "type": "hybrid_strategy",
+      "concept": "hybrid",
+      "complexity_added": true,
+      "worldquant_format": true
+    },
+    "sim_settings": {
+      "neutralization": "industry",
+      "decay": 6,
+      "weighting": "scale",
+      "universe": "TOP3000"
+    }
+  },
+  {
+    "alpha_id": "ai_generated_005",
+    "natural_spec": "Rising volume indicating improving liquidity",
+    "fast_expression": "rank(decay_linear(ts_rank(delta(volume,1),20),4))",
+    "metadata": {
+      "region": "USA",
+      "universe": "LIQUID3000",
+      "instrument_type": "Equity",
+      "config": {
+        "lookback": 20,
+        "decay": 4,
+        "neutralization": "industry"
+      },
+      "generation": "AI-mixed",
+      "constraints": {
+        "whitelist_only": true
+      },
+      "expected_behavior": "Favors stocks with increasing recent volume, assuming higher liquidity translates to lower trading costs and better price discovery.",
+      "risk_notes": "Volume spikes may be transient or driven by news; may overweight noisy or speculative moves.",
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    "generation_info": {
+      "type": "base_strategy",
+      "concept": "liquidity",
+      "complexity_added": true,
+      "worldquant_format": true
+    },
+    "sim_settings": {
+      "neutralization": "industry",
+      "decay": 4,
+      "weighting": "scale",
+      "universe": "LIQUID3000"
+    }
+  }
+]

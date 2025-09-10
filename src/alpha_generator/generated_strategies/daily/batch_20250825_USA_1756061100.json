@@ -1,0 +1,511 @@
+{
+  "timestamp": 1756061100,
+  "date": "20250825",
+  "region": "USA",
+  "batch_size": 15,
+  "hybridization_rate": 0.5,
+  "validation": {
+    "total_strategies": 13,
+    "valid_strategies": 13,
+    "invalid_strategies": 0,
+    "hybrid_strategies": 4,
+    "success_rate": 1.0,
+    "meets_quality_threshold": true,
+    "quality_score": 0.858
+  },
+  "strategies": [
+    {
+      "natural_spec": "Momentum strategy based on 20-day correlation of returns",
+      "fast_expression": "correlation(rank(close), rank(volume), 20)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploit recent return momentum",
+        "risk_notes": "May not perform well in highly volatile markets",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "static",
+          "operators_checked": 13
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "momentum",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 9,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Mean reversion strategy using 5-day covariance of returns",
+      "fast_expression": "covariance(rank(close), rank(volume), 5)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 5
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploit short-term mean reversion",
+        "risk_notes": "May not perform well during prolonged trends",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "static",
+          "operators_checked": 13
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "mean_reversion",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 4,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Volatility strategy based on 10-day standard deviation of returns",
+      "fast_expression": "ts_stddev(rank(close), 10)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploit changes in volatility",
+        "risk_notes": "May not perform well during low-volatility regimes",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "static",
+          "operators_checked": 13
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "volatility",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "market",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Hybrid strategy combining momentum and mean reversion",
+      "fast_expression": "correlation(rank(close), rank(volume), 20) + indneutralize(covariance(rank(close), rank(volume), 5), IndClass.industry)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": [
+            20,
+            5
+          ]
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Combine momentum and mean reversion signals",
+        "risk_notes": "May not perform well during extreme market conditions",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "static",
+          "operators_checked": 13
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "concept": "hybrid",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Liquidity strategy based on 15-day signed power of volume",
+      "fast_expression": "signedpower(rank(volume), 1.5, 15)",
+      "metadata": {
+        "region": "USA",
+        "universe": "LIQUID3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 15
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploit liquidity imbalances",
+        "risk_notes": "May not perform well during extreme market stress",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "static",
+          "operators_checked": 13
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "liquidity",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 4,
+        "weighting": "scale",
+        "universe": "LIQUID3000"
+      }
+    },
+    {
+      "natural_spec": "Momentum strategy based on 30-day correlation of returns with industry-neutralization",
+      "fast_expression": "indneutralize(correlation(rank(close), rank(volume), 30), IndClass.industry)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 30
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploit industry-neutral momentum",
+        "risk_notes": "May not perform well during sector rotations",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "static",
+          "operators_checked": 13
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "momentum",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 9,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Mean reversion strategy using 10-day decay-linear weighting of returns",
+      "fast_expression": "decay_linear(rank(close), 10)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploit short-term mean reversion",
+        "risk_notes": "May not perform well during prolonged trends",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "static",
+          "operators_checked": 13
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "mean_reversion",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 4,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Hybrid strategy combining momentum and volatility",
+      "fast_expression": "correlation(rank(close), rank(volume), 20) + ts_stddev(rank(close), 10)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": [
+            20,
+            10
+          ]
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Combine momentum and volatility signals",
+        "risk_notes": "May not perform well during extreme market conditions",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "static",
+          "operators_checked": 13
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "concept": "hybrid",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Liquidity strategy based on 20-day delay of volume",
+      "fast_expression": "delay(rank(volume), 20)",
+      "metadata": {
+        "region": "USA",
+        "universe": "LIQUID3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploit liquidity imbalances",
+        "risk_notes": "May not perform well during extreme market stress",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "static",
+          "operators_checked": 13
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "liquidity",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 4,
+        "weighting": "scale",
+        "universe": "LIQUID3000"
+      }
+    },
+    {
+      "natural_spec": "Mean reversion strategy using 15-day rank of returns with industry-neutralization",
+      "fast_expression": "indneutralize(rank(close), IndClass.industry, 15)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 15
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploit industry-neutral mean reversion",
+        "risk_notes": "May not perform well during sector rotations",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "static",
+          "operators_checked": 13
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "mean_reversion",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 4,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Hybrid strategy combining momentum and liquidity",
+      "fast_expression": "correlation(rank(close), rank(volume), 20) + signedpower(rank(volume), 1.5, 15)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": [
+            20,
+            15
+          ]
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Combine momentum and liquidity signals",
+        "risk_notes": "May not perform well during extreme market conditions",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "static",
+          "operators_checked": 13
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "concept": "hybrid",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Volatility strategy based on 12-day absolute value of returns",
+      "fast_expression": "abs(rank(close), 12)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 12
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploit changes in volatility",
+        "risk_notes": "May not perform well during low-volatility regimes",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "static",
+          "operators_checked": 13
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "volatility",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "market",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Hybrid strategy combining mean reversion and volatility",
+      "fast_expression": "covariance(rank(close), rank(volume), 5) + ts_stddev(rank(close), 10)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": [
+            5,
+            10
+          ]
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Combine mean reversion and volatility signals",
+        "risk_notes": "May not perform well during extreme market conditions",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "static",
+          "operators_checked": 13
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "concept": "hybrid",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    }
+  ]
+}

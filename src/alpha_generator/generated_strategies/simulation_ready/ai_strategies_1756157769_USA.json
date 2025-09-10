@@ -1,0 +1,171 @@
+[
+  {
+    "alpha_id": "ai_gen_1756157769_01",
+    "name": "AI Generated 1756157769-01",
+    "description": "This strategy captures the market sentiment by ranking US stocks based on their news-to-earnings ratio, identifying potential winners and losers over the short-term horizon.",
+    "region": "USA",
+    "fast_expression": "rank(news_pe_ratio)",
+    "metadata": {
+      "generation_timestamp": 1756157769,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157769_02",
+    "name": "AI Generated 1756157769-02",
+    "description": "This alpha strategy captures abnormal market reactions to news-driven price-to-earnings ratio adjustments in the US equity market, seeking to identify undervalued or overvalued stocks in the short term.",
+    "region": "USA",
+    "fast_expression": "normalize(news_pe_ratio)",
+    "metadata": {
+      "generation_timestamp": 1756157769,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Unknown",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157769_03",
+    "name": "AI Generated 1756157769-03",
+    "description": "This strategy captures short-term momentum by ranking stocks based on their 5-day news-driven price and volume changes, effectively identifying companies with recent positive news and price trends in the US market.",
+    "region": "USA",
+    "fast_expression": "rank(ts_delta(news_close_vol, 5))",
+    "metadata": {
+      "generation_timestamp": 1756157769,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Momentum-based with trend following characteristics",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157769_04",
+    "name": "AI Generated 1756157769-04",
+    "description": "This strategy captures short-term volatility normalization signals over a 20-day horizon, leveraging a 60-day lookback period to gauge news-driven market fluctuations in the US market.",
+    "region": "USA",
+    "fast_expression": "ts_decay_linear(ts_std_dev(news_close_vol, 60), 20)",
+    "metadata": {
+      "generation_timestamp": 1756157769,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Volatility-based strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157769_05",
+    "name": "AI Generated 1756157769-05",
+    "description": "Here is the generated description:  This strategy combines short-term trend following momentum over 20-day horizons with a decayed linear signal capturing residual price moves over the past month, resulting in a momentum-driven approach that adapts to shifting market trends.",
+    "region": "USA",
+    "fast_expression": "ts_decay_linear(ts_delta(mdl77_2400_pbroeresidual, 20), 20)",
+    "metadata": {
+      "generation_timestamp": 1756157769,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Momentum-based with trend following characteristics",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157769_06",
+    "name": "AI Generated 1756157769-06",
+    "description": "Volume-based strategy incorporating trading activity and liquidity signals.",
+    "region": "USA",
+    "fast_expression": "subtract(ts_regression(news_eod_close), ts_decay_linear(rank(snt_social_volume), 10))",
+    "metadata": {
+      "generation_timestamp": 1756157769,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157769_07",
+    "name": "AI Generated 1756157769-07",
+    "description": "Mean reversion strategy using z-score normalization for entry signals.",
+    "region": "USA",
+    "fast_expression": "zscore(ts_rank(vwap, 5))",
+    "metadata": {
+      "generation_timestamp": 1756157769,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157769_08",
+    "name": "AI Generated 1756157769-08",
+    "description": "Volume-based strategy incorporating trading activity and liquidity signals.",
+    "region": "USA",
+    "fast_expression": "ts_av_diff(volume)",
+    "metadata": {
+      "generation_timestamp": 1756157769,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Volatility-based strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157769_09",
+    "name": "AI Generated 1756157769-09",
+    "description": "Ranking stocks by their 20-day absolute price momentum, this strategy captures short-term trends and identifies market leaders in the US market.",
+    "region": "USA",
+    "fast_expression": "rank(ts_delta(anl4_ptp_high, 20))",
+    "metadata": {
+      "generation_timestamp": 1756157769,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Momentum-based with trend following characteristics",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157769_10",
+    "name": "AI Generated 1756157769-10",
+    "description": "This strategy captures contrarian signals through a 20-day decaying linear mean reversion of inventory turnover, profiting from deviations in a company's ability to sell and replace its inventory in the US market.",
+    "region": "USA",
+    "fast_expression": "ts_decay_linear(ts_mean(inventory_turnover), 20)",
+    "metadata": {
+      "generation_timestamp": 1756157769,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157769_11",
+    "name": "AI Generated 1756157769-11",
+    "description": "This strategy captures volatility-driven trading opportunities in the US market by identifying stocks with abnormal capital expenditure trends, measured over a 10-day horizon, while adjusting for news-driven price movements and extreme values.",
+    "region": "USA",
+    "fast_expression": "winsorize(subtract(normalize(news_pe_ratio), ts_decay_linear(std_dev(anl4_capex_high), 10)), 3)",
+    "metadata": {
+      "generation_timestamp": 1756157769,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Volatility-based strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157769_12",
+    "name": "AI Generated 1756157769-12",
+    "description": "This strategy captures companies with improving inventory turnover in the US market, ranking those with the largest short-term increases in inventory efficiency over a 10-day horizon, seeking to exploit potential mispricings. By focusing on recent inventory turnover trends, the approach aims to identify companies with strengthening operational efficiency.",
+    "region": "USA",
+    "fast_expression": "ts_rank(inventory_turnover, 10)",
+    "metadata": {
+      "generation_timestamp": 1756157769,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157769_13",
+    "name": "AI Generated 1756157769-13",
+    "description": "Mean reversion strategy using z-score normalization for entry signals.",
+    "region": "USA",
+    "fast_expression": "regression_neut(zscore(news_pe_ratio), zscore(mdl77_2mqf_indrelcroe_))",
+    "metadata": {
+      "generation_timestamp": 1756157769,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  }
+]

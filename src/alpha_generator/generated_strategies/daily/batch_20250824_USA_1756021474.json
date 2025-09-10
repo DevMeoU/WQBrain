@@ -1,0 +1,501 @@
+{
+  "timestamp": 1756021474,
+  "date": "20250824",
+  "region": "USA",
+  "batch_size": 15,
+  "hybridization_rate": 0.5,
+  "validation": {
+    "total_strategies": 13,
+    "valid_strategies": 13,
+    "invalid_strategies": 0,
+    "hybrid_strategies": 4,
+    "success_rate": 1.0,
+    "meets_quality_threshold": true,
+    "quality_score": 0.881
+  },
+  "strategies": [
+    {
+      "natural_spec": "Momentum alpha based on close price",
+      "fast_expression": "ts_rank(add(close, -ts_mean(close, 20)), 10)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Catches momentum in close price",
+        "risk_notes": "May be sensitive to market trends",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "momentum",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 9,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Mean reversion alpha based on daily returns",
+      "fast_expression": "divide(subtractreturns, ts_mean(returns, 10))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploits mean reversion in daily returns",
+        "risk_notes": "May not perform well in trending markets",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [
+            "Potentially invalid variable: subtractreturns"
+          ],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "mean_reversion",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 4,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Volatility alpha based on close price",
+      "fast_expression": "ts_std_dev(close, 20) / close",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Identifies high and low volatility stocks",
+        "risk_notes": "May be sensitive to market volatility",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "volatility",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "market",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Hybrid alpha combining momentum and mean reversion",
+      "fast_expression": "add(ts_rank(close, 10), divide(subtract(returns, ts_mean(returns, 10)), returns))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Combines momentum and mean reversion signals",
+        "risk_notes": "May not perform well in trending or highly volatile markets",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "concept": "hybrid",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Liquidity alpha based on volume",
+      "fast_expression": "divide(volume, ts_mean(volume, 20))",
+      "metadata": {
+        "region": "USA",
+        "universe": "LIQUID3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Identifies high and low liquidity stocks",
+        "risk_notes": "May be sensitive to market liquidity conditions",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "liquidity",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 4,
+        "weighting": "scale",
+        "universe": "LIQUID3000"
+      }
+    },
+    {
+      "natural_spec": "Momentum alpha based on daily returns",
+      "fast_expression": "ts_rank(returns, 10) * sign(returns)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Catches momentum in daily returns",
+        "risk_notes": "May be sensitive to market trends",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "momentum",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 9,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Mean reversion alpha based on close price",
+      "fast_expression": "divide(subtract(close, ts_mean(close, 20)), close)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploits mean reversion in close price",
+        "risk_notes": "May not perform well in trending markets",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "mean_reversion",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 4,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Hybrid alpha combining mean reversion and volatility",
+      "fast_expression": "add(divide(subtract(close, ts_mean(close, 20)), close), ts_std_dev(close, 20) / close)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Combines mean reversion and volatility signals",
+        "risk_notes": "May not perform well in trending or highly volatile markets",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "concept": "hybrid",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Volatility alpha based on daily returns",
+      "fast_expression": "ts_std_dev(returns, 20) / returns",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Identifies high and low volatility stocks",
+        "risk_notes": "May be sensitive to market volatility",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "volatility",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "market",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Hybrid alpha combining momentum and liquidity",
+      "fast_expression": "add(ts_rank(close, 10), divide(volume, ts_mean(volume, 20)))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Combines momentum and liquidity signals",
+        "risk_notes": "May not perform well in trending or illiquid markets",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "concept": "hybrid",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Mean reversion alpha based on volume",
+      "fast_expression": "divide(subtract(volume, ts_mean(volume, 20)), volume)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploits mean reversion in volume",
+        "risk_notes": "May not perform well in trending markets",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "mean_reversion",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 4,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Volatility alpha based on close price and volume",
+      "fast_expression": "ts_std_dev(close, 20) / close + divide(volume, ts_mean(volume, 20))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Identifies high and low volatility stocks",
+        "risk_notes": "May be sensitive to market volatility",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "volatility",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "market",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Hybrid alpha combining momentum, mean reversion, and volatility",
+      "fast_expression": "add(ts_rank(close, 10), divide(subtract(close, ts_mean(close, 20)), close), ts_std_dev(close, 20) / close)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Combines momentum, mean reversion, and volatility signals",
+        "risk_notes": "May not perform well in trending or highly volatile markets",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "concept": "hybrid",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    }
+  ]
+}

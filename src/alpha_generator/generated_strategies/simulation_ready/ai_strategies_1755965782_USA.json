@@ -1,0 +1,145 @@
+[
+  {
+    "alpha_id": "ai_gen_1755965782_01",
+    "name": "AI Generated 1755965782-01",
+    "description": "Quantitative strategy combining multiple market factors for alpha generation.",
+    "region": "USA",
+    "fast_expression": "rank(inventory_turnover)",
+    "metadata": {
+      "generation_timestamp": 1755965782,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755965782_02",
+    "name": "AI Generated 1755965782-02",
+    "description": "20-day mean reversion of normalized returns captures contrarian signals, exploiting short-term price deviations over a 1-month horizon in the US market.",
+    "region": "USA",
+    "fast_expression": "ts_decay_linear(ts_zscore(returns, 20), 20)",
+    "metadata": {
+      "generation_timestamp": 1755965782,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755965782_03",
+    "name": "AI Generated 1755965782-03",
+    "description": "This strategy captures short-term momentum in inventory turnover, emphasizing companies that have shown rapid sales growth over the past 20 days, normalized by cross-sectional ranking.",
+    "region": "USA",
+    "fast_expression": "ts_decay_linear(rank(inventory_turnover), 20)",
+    "metadata": {
+      "generation_timestamp": 1755965782,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755965782_04",
+    "name": "AI Generated 1755965782-04",
+    "description": "This strategy combines a contrarian approach to news-based market sentiment, measured over a 10-day horizon, with mean reversion in macroeconomic growth expectations, capturing undervalued opportunities in the US market.",
+    "region": "USA",
+    "fast_expression": "subtract(zscore(mdl77_2mqf_yoychgroa), ts_decay_linear(zscore(news_pe_ratio), 10))",
+    "metadata": {
+      "generation_timestamp": 1755965782,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755965782_05",
+    "name": "AI Generated 1755965782-05",
+    "description": "This strategy combines news-driven dividend yield rankings with 20-day momentum signals, capturing short-term trends and sentiment shifts in the US market.",
+    "region": "USA",
+    "fast_expression": "regression_neut(rank(news_dividend_yield), ts_delta(mdl77_2mqf_yoychgroa, 20))",
+    "metadata": {
+      "generation_timestamp": 1755965782,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Momentum-based with trend following characteristics",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755965782_06",
+    "name": "AI Generated 1755965782-06",
+    "description": "This strategy captures short-term volatility signals by tracking the standard deviation of news-driven trading activity in US markets, with a focus on identifying stocks with elevated volatility over short time horizons.",
+    "region": "USA",
+    "fast_expression": "std_dev(news_close_vol)",
+    "metadata": {
+      "generation_timestamp": 1755965782,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Volatility-based strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755965782_07",
+    "name": "AI Generated 1755965782-07",
+    "description": "This strategy combines a 5-day short-term trend signal based on low prices with a longer-term news-based sentiment indicator, winsorized to mitigate extreme values, to capture mispricings in the US equity market. The approach favors stocks with strong recent price momentum and improving news sentiment, while penalizing those with deteriorating news sentiment.",
+    "region": "USA",
+    "fast_expression": "winsorize(divide(ts_rank(anl4_ady_low, 5), add(rank(news_pe_ratio), 1)), 3)",
+    "metadata": {
+      "generation_timestamp": 1755965782,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755965782_08",
+    "name": "AI Generated 1755965782-08",
+    "description": "This strategy captures contrarian trading signals by identifying extreme aggregate market sentiment, measured through news-driven volume-weighted average price, and betting on mean reversion over short-term horizons.",
+    "region": "USA",
+    "fast_expression": "zscore(ts_sum(news_all_vwap))",
+    "metadata": {
+      "generation_timestamp": 1755965782,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755965782_09",
+    "name": "AI Generated 1755965782-09",
+    "description": "This strategy ranks US stocks based on their recent 5-day acceleration in analyst consensus forecasts, capturing short-term shifts in market sentiment. By focusing on the most rapidly improving analyst expectations, the strategy aims to identify potential turnaround opportunities and momentum plays.",
+    "region": "USA",
+    "fast_expression": "ts_rank(anl4_basicconafv110_high, 5)",
+    "metadata": {
+      "generation_timestamp": 1755965782,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755965782_10",
+    "name": "AI Generated 1755965782-10",
+    "description": "Long-term momentum strategy capturing 4-month trending behaviors in US equities, with a focus on low-volatility and high-liquidity stocks.",
+    "region": "USA",
+    "fast_expression": "ts_returns(anl4_basicconafv110_low, 120)",
+    "metadata": {
+      "generation_timestamp": 1755965782,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Momentum-based with trend following characteristics",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755965782_11",
+    "name": "AI Generated 1755965782-11",
+    "description": "This strategy ranks US stocks based on their current return-on-equity momentum, with a 20-day decay function to capture medium-term trends, providing a cross-sectional view of profitable companies with sustained performance.",
+    "region": "USA",
+    "fast_expression": "ts_decay_linear(rank(mdl77_2dv_currroe), 20)",
+    "metadata": {
+      "generation_timestamp": 1755965782,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  }
+]

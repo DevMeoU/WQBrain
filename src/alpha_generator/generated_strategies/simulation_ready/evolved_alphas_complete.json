@@ -1,0 +1,425 @@
+{
+  "generation_1": [
+    {
+      "id": "1.1",
+      "name": "Sharpe Maximum Alpha",
+      "expression": "rank(correlation(ts_decay_linear(ts_rank(close, 20), 15), ts_mean(volume, 30), 10))",
+      "type": "sharpe_max",
+      "description": "High Sharpe ratio strategy with correlation analysis",
+      "predicted_metrics": {
+        "sharpe": 2.1,
+        "fitness": 1.4,
+        "turnover": 0.32
+      },
+      "scoring": {
+        "sharpe": 2.1,
+        "fitness": 1.4,
+        "turnover": 0.32,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    },
+    {
+      "id": "1.2",
+      "name": "Sharpe-Turnover Balanced Alpha",
+      "expression": "ts_decay_linear(ts_mean(ts_rank(ts_delta(close, 25), 20), 25), 30)",
+      "type": "balanced",
+      "description": "Balanced approach with 5-layer nesting combining price and volume",
+      "predicted_metrics": {
+        "sharpe": 1.9,
+        "fitness": 1.1,
+        "turnover": 0.23
+      },
+      "scoring": {
+        "sharpe": 1.9,
+        "fitness": 1.1,
+        "turnover": 0.23,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    },
+    {
+      "id": "1.3",
+      "name": "Fitness Maximum Alpha",
+      "expression": "zscore(rank(scale(correlation(returns, vwap, 15))))",
+      "type": "fitness_max",
+      "description": "Maximum fitness using derived variables and multiple normalization functions",
+      "predicted_metrics": {
+        "sharpe": 1.6,
+        "fitness": 2.2,
+        "turnover": 0.28
+      },
+      "scoring": {
+        "sharpe": 1.6,
+        "fitness": 2.2,
+        "turnover": 0.28,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    }
+  ],
+  "generation_2": [
+    {
+      "id": "2.1",
+      "name": "Variant of Sharpe Maximum Alpha",
+      "expression": "ts_mean(zscore(correlation(ts_decay_linear(ts_rank(close, 20), 15), ts_mean(volume, 30), 14)), 25)",
+      "type": "sharpe_max",
+      "description": "Variant of High Sharpe ratio strategy with correlation analysis",
+      "parent_id": "1.1",
+      "predicted_metrics": {
+        "sharpe": 1.9794280615934927,
+        "fitness": 1.417730599386189,
+        "turnover": 0.31676692415428287
+      },
+      "scoring": {
+        "sharpe": 1.98,
+        "fitness": 1.42,
+        "turnover": 0.32,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    },
+    {
+      "id": "2.2",
+      "name": "Variant of Sharpe Maximum Alpha",
+      "expression": "ts_decay_linear(ts_mean(zscore(correlation(ts_decay_linear(ts_rank(close, 20), 15), ts_mean(volume, 30), 10)), 25), 25)",
+      "type": "sharpe_max",
+      "description": "Variant of High Sharpe ratio strategy with correlation analysis",
+      "parent_id": "1.1",
+      "predicted_metrics": {
+        "sharpe": 2.3313895594634104,
+        "fitness": 1.3339412494230238,
+        "turnover": 0.3098150145612203
+      },
+      "scoring": {
+        "sharpe": 2.33,
+        "fitness": 1.33,
+        "turnover": 0.31,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    },
+    {
+      "id": "2.3",
+      "name": "Variant of Sharpe-Turnover Balanced Alpha",
+      "expression": "ts_decay_linear(ts_decay_linear(ts_mean(ts_zscore(ts_delta(close, 25), 12), 25), 30), 30)",
+      "type": "balanced",
+      "description": "Variant of Balanced approach with 5-layer nesting combining price and volume",
+      "parent_id": "1.2",
+      "predicted_metrics": {
+        "sharpe": 2.134597725397756,
+        "fitness": 1.0950274708134844,
+        "turnover": 0.24560642185231424
+      },
+      "scoring": {
+        "sharpe": 2.13,
+        "fitness": 1.1,
+        "turnover": 0.25,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    },
+    {
+      "id": "2.4",
+      "name": "Variant of Sharpe-Turnover Balanced Alpha",
+      "expression": "rank(ts_decay_linear(ts_mean(ts_delta(ts_delta(close, 25), 20), 25), 30))",
+      "type": "balanced",
+      "description": "Variant of Balanced approach with 5-layer nesting combining price and volume",
+      "parent_id": "1.2",
+      "predicted_metrics": {
+        "sharpe": 2.18163353152391,
+        "fitness": 1.0423693643182028,
+        "turnover": 0.2073160709778445
+      },
+      "scoring": {
+        "sharpe": 2.18,
+        "fitness": 1.04,
+        "turnover": 0.21,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    },
+    {
+      "id": "2.5",
+      "name": "Variant of Fitness Maximum Alpha",
+      "expression": "ts_rank(scale(rank(scale(correlation(returns, vwap, 15)))), 14)",
+      "type": "fitness_max",
+      "description": "Variant of Maximum fitness using derived variables and multiple normalization functions",
+      "parent_id": "1.3",
+      "predicted_metrics": {
+        "sharpe": 1.637941005992665,
+        "fitness": 2.3832442697632477,
+        "turnover": 0.2789968254914321
+      },
+      "scoring": {
+        "sharpe": 1.64,
+        "fitness": 2.38,
+        "turnover": 0.28,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    },
+    {
+      "id": "2.6",
+      "name": "Variant of Fitness Maximum Alpha",
+      "expression": "ts_mean(zscore(zscore(scale(correlation(returns, vwap, 15)))), 12)",
+      "type": "fitness_max",
+      "description": "Variant of Maximum fitness using derived variables and multiple normalization functions",
+      "parent_id": "1.3",
+      "predicted_metrics": {
+        "sharpe": 1.77880847963303,
+        "fitness": 2.3681013603296335,
+        "turnover": 0.23209693765038786
+      },
+      "scoring": {
+        "sharpe": 1.78,
+        "fitness": 2.37,
+        "turnover": 0.23,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    }
+  ],
+  "generation_3": [
+    {
+      "id": "3.1",
+      "name": "Variant of Variant of Sharpe Maximum Alpha",
+      "expression": "ts_mean(zscore(covariance(ts_decay_linear(ts_delta(close, 15), 15), ts_mean(volume, 30), 14)), 25)",
+      "type": "sharpe_max",
+      "description": "Variant of Variant of High Sharpe ratio strategy with correlation analysis",
+      "parent_id": "2.1",
+      "predicted_metrics": {
+        "sharpe": 1.984923969129666,
+        "fitness": 1.34067110859254,
+        "turnover": 0.3236377237483513
+      },
+      "scoring": {
+        "sharpe": 1.98,
+        "fitness": 1.34,
+        "turnover": 0.32,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    },
+    {
+      "id": "3.2",
+      "name": "Variant of Variant of Sharpe Maximum Alpha",
+      "expression": "ts_decay_linear(zscore(correlation(ts_decay_linear(ts_rank(close, 20), 15), ts_mean(volume, 30), 20)), 36)",
+      "type": "sharpe_max",
+      "description": "Variant of Variant of High Sharpe ratio strategy with correlation analysis",
+      "parent_id": "2.1",
+      "predicted_metrics": {
+        "sharpe": 1.926005604119355,
+        "fitness": 1.5400959683565756,
+        "turnover": 0.3364174398272185
+      },
+      "scoring": {
+        "sharpe": 1.93,
+        "fitness": 1.54,
+        "turnover": 0.34,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    },
+    {
+      "id": "3.3",
+      "name": "Variant of Variant of Sharpe Maximum Alpha",
+      "expression": "ts_rank(ts_mean(ts_mean(zscore(correlation(ts_decay_linear(ts_zscore(close, 20), 15), ts_mean(volume, 30), 10)), 25), 25), 15)",
+      "type": "sharpe_max",
+      "description": "Variant of Variant of High Sharpe ratio strategy with correlation analysis",
+      "parent_id": "2.2",
+      "predicted_metrics": {
+        "sharpe": 2.570695315668503,
+        "fitness": 1.4848981129551648,
+        "turnover": 0.3224367644935326
+      },
+      "scoring": {
+        "sharpe": 2.57,
+        "fitness": 1.48,
+        "turnover": 0.32,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    },
+    {
+      "id": "3.4",
+      "name": "Variant of Variant of Sharpe Maximum Alpha",
+      "expression": "ts_decay_linear(ts_mean(scale(correlation(ts_decay_linear(ts_delta(close, 20), 15), ts_mean(volume, 30), 10)), 25), 25)",
+      "type": "sharpe_max",
+      "description": "Variant of Variant of High Sharpe ratio strategy with correlation analysis",
+      "parent_id": "2.2",
+      "predicted_metrics": {
+        "sharpe": 2.491334744420733,
+        "fitness": 1.3566665346568214,
+        "turnover": 0.33925722675263625
+      },
+      "scoring": {
+        "sharpe": 2.49,
+        "fitness": 1.36,
+        "turnover": 0.34,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    },
+    {
+      "id": "3.5",
+      "name": "Variant of Variant of Sharpe-Turnover Balanced Alpha",
+      "expression": "ts_rank(ts_decay_linear(ts_decay_linear(ts_mean(ts_scale(ts_delta(close, 25), 9), 25), 30), 30), 15)",
+      "type": "balanced",
+      "description": "Variant of Variant of Balanced approach with 5-layer nesting combining price and volume",
+      "parent_id": "2.3",
+      "predicted_metrics": {
+        "sharpe": 2.190436258087652,
+        "fitness": 1.0402212574384566,
+        "turnover": 0.2149534807218485
+      },
+      "scoring": {
+        "sharpe": 2.19,
+        "fitness": 1.04,
+        "turnover": 0.21,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    },
+    {
+      "id": "3.6",
+      "name": "Variant of Variant of Sharpe-Turnover Balanced Alpha",
+      "expression": "ts_decay_linear(ts_decay_linear(ts_decay_linear(ts_mean(ts_zscore(ts_delta(close, 25), 12), 25), 41), 30), 15)",
+      "type": "balanced",
+      "description": "Variant of Variant of Balanced approach with 5-layer nesting combining price and volume",
+      "parent_id": "2.3",
+      "predicted_metrics": {
+        "sharpe": 2.0232968732679986,
+        "fitness": 1.0657784792515508,
+        "turnover": 0.19871008290510733
+      },
+      "scoring": {
+        "sharpe": 2.02,
+        "fitness": 1.07,
+        "turnover": 0.2,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    },
+    {
+      "id": "3.7",
+      "name": "Variant of Variant of Sharpe-Turnover Balanced Alpha",
+      "expression": "rank(ts_decay_linear(ts_mean(ts_delta(ts_delta(close, 25), 20), 25), 30))",
+      "type": "balanced",
+      "description": "Variant of Variant of Balanced approach with 5-layer nesting combining price and volume",
+      "parent_id": "2.4",
+      "predicted_metrics": {
+        "sharpe": 2.0385799324503067,
+        "fitness": 1.1967206031359987,
+        "turnover": 0.25546782663823586
+      },
+      "scoring": {
+        "sharpe": 2.04,
+        "fitness": 1.2,
+        "turnover": 0.26,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    },
+    {
+      "id": "3.8",
+      "name": "Variant of Variant of Sharpe-Turnover Balanced Alpha",
+      "expression": "ts_decay_linear(zscore(ts_mean(ts_mean(ts_delta(ts_delta(close, 25), 20), 25), 30)), 20)",
+      "type": "balanced",
+      "description": "Variant of Variant of Balanced approach with 5-layer nesting combining price and volume",
+      "parent_id": "2.4",
+      "predicted_metrics": {
+        "sharpe": 2.0630060215707884,
+        "fitness": 1.0369044996761572,
+        "turnover": 0.21853443689797852
+      },
+      "scoring": {
+        "sharpe": 2.06,
+        "fitness": 1.04,
+        "turnover": 0.22,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    },
+    {
+      "id": "3.9",
+      "name": "Variant of Variant of Fitness Maximum Alpha",
+      "expression": "ts_rank(ts_zscore(scale(zscore(scale(correlation(returns, vwap, 15)))), 14), 25)",
+      "type": "fitness_max",
+      "description": "Variant of Variant of Maximum fitness using derived variables and multiple normalization functions",
+      "parent_id": "2.5",
+      "predicted_metrics": {
+        "sharpe": 1.4595584686364624,
+        "fitness": 2.5021608659910144,
+        "turnover": 0.2695594771245605
+      },
+      "scoring": {
+        "sharpe": 1.46,
+        "fitness": 2.5,
+        "turnover": 0.27,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    },
+    {
+      "id": "3.10",
+      "name": "Variant of Variant of Fitness Maximum Alpha",
+      "expression": "ts_decay_linear(ts_rank(rank(rank(scale(correlation(returns, vwap, 15)))), 14), 15)",
+      "type": "fitness_max",
+      "description": "Variant of Variant of Maximum fitness using derived variables and multiple normalization functions",
+      "parent_id": "2.5",
+      "predicted_metrics": {
+        "sharpe": 1.9232416441903544,
+        "fitness": 2.452900248595693,
+        "turnover": 0.31590541641401704
+      },
+      "scoring": {
+        "sharpe": 1.92,
+        "fitness": 2.45,
+        "turnover": 0.32,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    },
+    {
+      "id": "3.11",
+      "name": "Variant of Variant of Fitness Maximum Alpha",
+      "expression": "ts_rank(ts_mean(scale(zscore(scale(covariance(returns, vwap, 15)))), 12), 20)",
+      "type": "fitness_max",
+      "description": "Variant of Variant of Maximum fitness using derived variables and multiple normalization functions",
+      "parent_id": "2.6",
+      "predicted_metrics": {
+        "sharpe": 1.8544346764924153,
+        "fitness": 2.2772077080795703,
+        "turnover": 0.24539956597476953
+      },
+      "scoring": {
+        "sharpe": 1.85,
+        "fitness": 2.28,
+        "turnover": 0.25,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    },
+    {
+      "id": "3.12",
+      "name": "Variant of Variant of Fitness Maximum Alpha",
+      "expression": "ts_mean(ts_decay_linear(ts_mean(zscore(zscore(scale(covariance(returns, vwap, 15)))), 12), 15), 25)",
+      "type": "fitness_max",
+      "description": "Variant of Variant of Maximum fitness using derived variables and multiple normalization functions",
+      "parent_id": "2.6",
+      "predicted_metrics": {
+        "sharpe": 1.9106071848278425,
+        "fitness": 2.3363273931932245,
+        "turnover": 0.20444646275918432
+      },
+      "scoring": {
+        "sharpe": 1.91,
+        "fitness": 2.34,
+        "turnover": 0.2,
+        "label": "⚠",
+        "explanation": "Cần Cân Nhắc"
+      }
+    }
+  ]
+}

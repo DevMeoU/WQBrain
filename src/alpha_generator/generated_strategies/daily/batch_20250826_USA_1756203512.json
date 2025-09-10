@@ -1,0 +1,610 @@
+{
+  "timestamp": 1756203512,
+  "date": "20250826",
+  "region": "USA",
+  "batch_size": 15,
+  "hybridization_rate": 0.5,
+  "validation": {
+    "total_strategies": 16,
+    "valid_strategies": 16,
+    "invalid_strategies": 0,
+    "hybrid_strategies": 5,
+    "success_rate": 1.0,
+    "meets_quality_threshold": true,
+    "quality_score": 0.884
+  },
+  "strategies": [
+    {
+      "natural_spec": "Momentum strategy using recent high and industry mean",
+      "fast_expression": "divide(subtract(high,ts_mean(high,10)),close)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Capture short-term momentum by comparing recent high to industry mean",
+        "risk_notes": "May be sensitive to market volatility",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "momentum",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 9,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Hybrid strategy combining mean reversion and volatility signals",
+      "fast_expression": "multiply(group_zscore(subtract(close,ts_mean(close,20))),divide(sqrt(high),sqrt(low)))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploit mean reversion and volatility signals to generate returns",
+        "risk_notes": "Requires careful calibration of parameters",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "concept": "hybrid",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Liquidity strategy using volume and industry mean",
+      "fast_expression": "divide(volume,ts_mean(volume,10))",
+      "metadata": {
+        "region": "USA",
+        "universe": "LIQUID3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Identify liquid stocks with high trading volume",
+        "risk_notes": "May not perform well in low-volume markets",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "liquidity",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 4,
+        "weighting": "scale",
+        "universe": "LIQUID3000"
+      }
+    },
+    {
+      "natural_spec": "Volatility strategy using quantile and industry mean",
+      "fast_expression": "divide(quantile(close,0.75),ts_mean(close,10))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploit volatility signals to generate returns",
+        "risk_notes": "Requires careful calibration of parameters",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "volatility",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "market",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Mean reversion strategy using industry mean and close",
+      "fast_expression": "subtract(close,ts_mean(close,20))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploit mean reversion signals to generate returns",
+        "risk_notes": "May not perform well in trending markets",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "mean_reversion",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 4,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Hybrid strategy combining momentum and liquidity signals",
+      "fast_expression": "multiply(divide(subtract(high,ts_mean(high,10)),close),divide(volume,ts_mean(volume,10)))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploit momentum and liquidity signals to generate returns",
+        "risk_notes": "Requires careful calibration of parameters",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "concept": "hybrid",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Momentum strategy using recent close and industry mean",
+      "fast_expression": "divide(subtract(close,ts_mean(close,10)),close)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Capture short-term momentum by comparing recent close to industry mean",
+        "risk_notes": "May be sensitive to market volatility",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "momentum",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 9,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Volatility strategy using zscore and industry mean",
+      "fast_expression": "divide(zscore(close),ts_mean(zscore(close),10))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploit volatility signals to generate returns",
+        "risk_notes": "Requires careful calibration of parameters",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "volatility",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "market",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Hybrid strategy combining mean reversion and volatility signals",
+      "fast_expression": "multiply(subtract(close,ts_mean(close,20)),divide(sqrt(high),sqrt(low)))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploit mean reversion and volatility signals to generate returns",
+        "risk_notes": "Requires careful calibration of parameters",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "concept": "hybrid",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Liquidity strategy using volume and industry mean",
+      "fast_expression": "divide(sqrt(volume),ts_mean(sqrt(volume),10))",
+      "metadata": {
+        "region": "USA",
+        "universe": "LIQUID3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Identify liquid stocks with high trading volume",
+        "risk_notes": "May not perform well in low-volume markets",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "liquidity",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 4,
+        "weighting": "scale",
+        "universe": "LIQUID3000"
+      }
+    },
+    {
+      "natural_spec": "Momentum strategy using recent high and close",
+      "fast_expression": "divide(subtract(high,close),close)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Capture short-term momentum by comparing recent high to close",
+        "risk_notes": "May be sensitive to market volatility",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "momentum",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 9,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Volatility strategy using quantile and industry mean",
+      "fast_expression": "divide(quantile(close,0.25),ts_mean(close,10))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploit volatility signals to generate returns",
+        "risk_notes": "Requires careful calibration of parameters",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "volatility",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "market",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Hybrid strategy combining momentum and mean reversion signals",
+      "fast_expression": "multiply(divide(subtract(high,ts_mean(high,10)),close),subtract(close,ts_mean(close,20)))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploit momentum and mean reversion signals to generate returns",
+        "risk_notes": "Requires careful calibration of parameters",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "concept": "hybrid",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Mean reversion strategy using industry mean and close",
+      "fast_expression": "subtract(close,ts_mean(close,20))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploit mean reversion signals to generate returns",
+        "risk_notes": "May not perform well in trending markets",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "mean_reversion",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 4,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Liquidity strategy using volume and industry mean",
+      "fast_expression": "divide(volume,ts_mean(volume,10))",
+      "metadata": {
+        "region": "USA",
+        "universe": "LIQUID3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Identify liquid stocks with high trading volume",
+        "risk_notes": "May not perform well in low-volume markets",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "liquidity",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 4,
+        "weighting": "scale",
+        "universe": "LIQUID3000"
+      }
+    },
+    {
+      "natural_spec": "Hybrid strategy combining momentum and liquidity signals",
+      "fast_expression": "multiply(divide(subtract(high,ts_mean(high,10)),close),divide(volume,ts_mean(volume,10)))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Exploit momentum and liquidity signals to generate returns",
+        "risk_notes": "Requires careful calibration of parameters",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "concept": "hybrid",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+[
+  {
+    "alpha_id": "ai_gen_1756157006_01",
+    "name": "AI Generated 1756157006-01",
+    "description": "Captures 2-year profitability momentum in US stocks, identifying companies with strong profit growth persistence, ranked cross-sectionally to capitalize on relative strengths and weaknesses.",
+    "region": "USA",
+    "fast_expression": "rank(mdl77_2400_pbroeresidual)",
+    "metadata": {
+      "generation_timestamp": 1756157006,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157006_02",
+    "name": "AI Generated 1756157006-02",
+    "description": "Mean reversion strategy using z-score normalization for entry signals.",
+    "region": "USA",
+    "fast_expression": "zscore(mdl77_2400_pbroeresidual)",
+    "metadata": {
+      "generation_timestamp": 1756157006,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157006_03",
+    "name": "AI Generated 1756157006-03",
+    "description": "This strategy captures medium-term trend continuation by quantifying the difference between a stock's recent inventory turnover and its longer-term average, where stronger momentum is favored, with a 10-day decay to adapt to changing market conditions.",
+    "region": "USA",
+    "fast_expression": "winsorize(subtract(ts_mean(inventory_turnover), ts_decay_linear(rank(ts_delta(returns, 10)), 10)), 3)",
+    "metadata": {
+      "generation_timestamp": 1756157006,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Momentum-based with trend following characteristics",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157006_04",
+    "name": "AI Generated 1756157006-04",
+    "description": "Price momentum strategy based on recent price changes and cross-sectional ranking.",
+    "region": "USA",
+    "fast_expression": "rank(ts_delta(anl4_ptp_high, 60))",
+    "metadata": {
+      "generation_timestamp": 1756157006,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Momentum-based with trend following characteristics",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157006_05",
+    "name": "AI Generated 1756157006-05",
+    "description": "This strategy identifies undervalued and overvalued stocks in the US market by combining a short-term volume rank with a longer-term news-driven price-to-earnings ratio, capturing market sentiment and trading activity divergence over a 5-day horizon.",
+    "region": "USA",
+    "fast_expression": "regression_neut(normalize(news_pe_ratio), ts_rank(volume, 5))",
+    "metadata": {
+      "generation_timestamp": 1756157006,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157006_06",
+    "name": "AI Generated 1756157006-06",
+    "description": "This strategy captures the cross-sectional performance of low-capital-expenditure companies, ranking them by their recent trend, with a focus on identifying underpriced companies with improving fundamentals over the short-term.",
+    "region": "USA",
+    "fast_expression": "rank(ts_regression(anl4_capex_low))",
+    "metadata": {
+      "generation_timestamp": 1756157006,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157006_07",
+    "name": "AI Generated 1756157006-07",
+    "description": "This strategy captures contrarian signals in US stocks by identifying undervalued firms with abnormally high dividend yields, expecting mean reversion over the medium-term.",
+    "region": "USA",
+    "fast_expression": "zscore(normalize(news_dividend_yield))",
+    "metadata": {
+      "generation_timestamp": 1756157006,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157006_08",
+    "name": "AI Generated 1756157006-08",
+    "description": "This strategy identifies short-term trading opportunities in the US market by capturing abnormal social sentiment-driven stock movements, using social volume as a volatility proxy to signal potential mean reversion candidates over a short horizon.",
+    "region": "USA",
+    "fast_expression": "ts_regression(snt_social_volume)",
+    "metadata": {
+      "generation_timestamp": 1756157006,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Volatility-based strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157006_09",
+    "name": "AI Generated 1756157006-09",
+    "description": "Volatility-based strategy targeting periods of market stress or calm.",
+    "region": "USA",
+    "fast_expression": "rank(ts_std_dev(news_close_vol, 5))",
+    "metadata": {
+      "generation_timestamp": 1756157006,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157006_10",
+    "name": "AI Generated 1756157006-10",
+    "description": "This strategy captures contrarian signals in US equities by identifying oversold/overbought conditions based on a 20-day linear decay of social volume sentiment, signaling potential mean reversion opportunities.",
+    "region": "USA",
+    "fast_expression": "ts_decay_linear(zscore(snt_social_volume), 20)",
+    "metadata": {
+      "generation_timestamp": 1756157006,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157006_11",
+    "name": "AI Generated 1756157006-11",
+    "description": "Short-term reversal strategy that captures signals from aberrant inventory turnover by regressing abnormal stock returns against aggregate inventory turnover, signaling buying opportunities when returns deviate from typical turnover patterns.",
+    "region": "USA",
+    "fast_expression": "regression_neut(ts_av_diff(returns), ts_sum(inventory_turnover))",
+    "metadata": {
+      "generation_timestamp": 1756157006,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Unknown",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756157006_12",
+    "name": "AI Generated 1756157006-12",
+    "description": "This strategy captures contrarian signals by identifying extreme deviations in news-impacted dividend yield, anticipating mean reversion in the US market over a short-term horizon. It seeks to exploit temporary mispricings driven by market sentiment, positioning for reversal as investor emotions normalize.",
+    "region": "USA",
+    "fast_expression": "zscore(news_dividend_yield)",
+    "metadata": {
+      "generation_timestamp": 1756157006,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  }
+]

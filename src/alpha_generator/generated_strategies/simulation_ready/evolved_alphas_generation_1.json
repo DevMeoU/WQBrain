@@ -1,0 +1,59 @@
+[
+  {
+    "alpha_id": "gen1_sharpe_max_01",
+    "name": "Generation 1 - Sharpe Maximum Alpha",
+    "description": "Alpha optimized for maximum Sharpe ratio with high complexity and diverse operators",
+    "region": "USA",
+    "code": "rank(correlation(ts_decay_linear(ts_rank(close, 20), 15), ts_mean(volume, 30), 10))",
+    "factors": ["price", "volume", "momentum"],
+    "metadata": {
+      "generation": "generation_1",
+      "strategy_type": "sharpe_maximization",
+      "expected_behavior": "High Sharpe ratio with controlled turnover",
+      "quality_validated": true,
+      "performance_targets": {
+        "min_sharpe": 1.25,
+        "min_fitness": 1.2,
+        "max_turnover": 35.0
+      }
+    }
+  },
+  {
+    "alpha_id": "gen1_sharpe_turnover_balanced_01",
+    "name": "Generation 1 - Sharpe-Turnover Balanced Alpha",
+    "description": "Balanced alpha with 5-layer nesting combining price and volume factors with extensive smoothing",
+    "region": "USA",
+    "code": "ts_decay_linear(ts_mean(ts_rank(ts_delta(close, 25), 20), 25), 30)",
+    "factors": ["price", "momentum", "smoothing"],
+    "metadata": {
+      "generation": "generation_1",
+      "strategy_type": "balanced",
+      "expected_behavior": "Balanced Sharpe and turnover with deep factor integration",
+      "quality_validated": true,
+      "performance_targets": {
+        "min_sharpe": 1.8,
+        "min_fitness": 1.0,
+        "max_turnover": 25.0
+      }
+    }
+  },
+  {
+    "alpha_id": "gen1_fitness_max_01",
+    "name": "Generation 1 - Fitness Maximum Alpha",
+    "description": "Alpha optimized for maximum fitness using derived variables and multiple normalization functions",
+    "region": "USA",
+    "code": "zscore(rank(scale(correlation(returns, vwap, 15))))",
+    "factors": ["returns", "vwap", "normalization"],
+    "metadata": {
+      "generation": "generation_1",
+      "strategy_type": "fitness_maximization",
+      "expected_behavior": "Maximum fitness with strong risk normalization",
+      "quality_validated": true,
+      "performance_targets": {
+        "min_sharpe": 1.5,
+        "min_fitness": 2.0,
+        "max_turnover": 30.0
+      }
+    }
+  }
+]

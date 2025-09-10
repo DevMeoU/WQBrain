@@ -1,0 +1,603 @@
+{
+  "timestamp": 1755994992,
+  "date": "20250824",
+  "region": "USA",
+  "batch_size": 15,
+  "hybridization_rate": 0.5,
+  "validation": {
+    "total_strategies": 14,
+    "valid_strategies": 3,
+    "invalid_strategies": 11,
+    "hybrid_strategies": 4,
+    "success_rate": 0.21428571428571427,
+    "meets_quality_threshold": false,
+    "quality_score": 0.439
+  },
+  "strategies": [
+    {
+      "natural_spec": "Momentum: Industry-neutral high-close correlation",
+      "fast_expression": "correlation(indneutralize(close, IndClass.industry), close, 10)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Captures industry-neutral momentum by correlating close prices",
+        "risk_notes": "May be vulnerable to sector rotation",
+        "validation": {
+          "syntax_ok": false,
+          "issues": [
+            "Forbidden operator: correlation",
+            "Forbidden operator: indneutralize"
+          ],
+          "warnings": [
+            "Potentially invalid variable: correlation",
+            "Potentially invalid variable: indneutralize"
+          ],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "momentum",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 9,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Mean reversion: Low-volatility stock selection",
+      "fast_expression": "rank(ts_rank(ts_stddev(close, 20), 10))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20,
+          "decay": 4
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Finds low-volatility stocks with mean-reverting potential",
+        "risk_notes": "May be sensitive to changes in volatility regime",
+        "validation": {
+          "syntax_ok": false,
+          "issues": [
+            "Forbidden operator: ts_stddev"
+          ],
+          "warnings": [
+            "Potentially invalid variable: ts_stddev"
+          ],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "mean_reversion",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 4,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Hybrid: Combining momentum and mean reversion",
+      "fast_expression": "correlation(close, close, 10) + rank(ts_rank(ts_stddev(close, 20), 10))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10,
+          "decay": 6
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Captures both momentum and mean-reverting characteristics",
+        "risk_notes": "May struggle in highly trending markets",
+        "validation": {
+          "syntax_ok": false,
+          "issues": [
+            "Forbidden operator: correlation",
+            "Forbidden operator: ts_stddev"
+          ],
+          "warnings": [
+            "Potentially invalid variable: correlation",
+            "Potentially invalid variable: ts_stddev"
+          ],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "concept": "hybrid",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Volatility: High-volatility stock selection",
+      "fast_expression": "rank(ts_stddev(close, 20))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20,
+          "decay": 6
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Finds high-volatility stocks with potential for future price swings",
+        "risk_notes": "May be sensitive to changes in volatility regime",
+        "validation": {
+          "syntax_ok": false,
+          "issues": [
+            "Forbidden operator: ts_stddev"
+          ],
+          "warnings": [
+            "Potentially invalid variable: ts_stddev"
+          ],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "volatility",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "market",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Liquidity: Illiquid stock selection",
+      "fast_expression": "rank(volume, 10)",
+      "metadata": {
+        "region": "USA",
+        "universe": "LIQUID3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10,
+          "decay": 4
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Finds illiquid stocks with potential for price dislocation",
+        "risk_notes": "May be vulnerable to market stress",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "liquidity",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 4,
+        "weighting": "scale",
+        "universe": "LIQUID3000"
+      }
+    },
+    {
+      "natural_spec": "Hybrid: Combining momentum and volatility",
+      "fast_expression": "correlation(close, close, 10) + rank(ts_stddev(close, 20))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10,
+          "decay": 6
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Captures both momentum and high-volatility characteristics",
+        "risk_notes": "May struggle in highly trending markets",
+        "validation": {
+          "syntax_ok": false,
+          "issues": [
+            "Forbidden operator: correlation",
+            "Forbidden operator: ts_stddev"
+          ],
+          "warnings": [
+            "Potentially invalid variable: correlation",
+            "Potentially invalid variable: ts_stddev"
+          ],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "concept": "hybrid",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Momentum: Industry-neutral high-close signed power",
+      "fast_expression": "signedpower(indneutralize(close, IndClass.industry), 2, 10)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Captures industry-neutral momentum with signed power",
+        "risk_notes": "May be vulnerable to sector rotation",
+        "validation": {
+          "syntax_ok": false,
+          "issues": [
+            "Forbidden operator: signedpower",
+            "Forbidden operator: indneutralize"
+          ],
+          "warnings": [
+            "Potentially invalid variable: signedpower",
+            "Potentially invalid variable: indneutralize"
+          ],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "momentum",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 9,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Mean reversion: Low-return stock selection",
+      "fast_expression": "rank(ts_mean(returns, 20))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20,
+          "decay": 4
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Finds low-return stocks with mean-reverting potential",
+        "risk_notes": "May be sensitive to changes in return regime",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "mean_reversion",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 4,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Hybrid: Combining momentum and mean reversion",
+      "fast_expression": "correlation(close, close, 10) + rank(ts_mean(returns, 20))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10,
+          "decay": 6
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Captures both momentum and mean-reverting characteristics",
+        "risk_notes": "May struggle in highly trending markets",
+        "validation": {
+          "syntax_ok": false,
+          "issues": [
+            "Forbidden operator: correlation"
+          ],
+          "warnings": [
+            "Potentially invalid variable: correlation"
+          ],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "concept": "hybrid",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Volatility: High-return stock selection",
+      "fast_expression": "rank(ts_stddev(returns, 20))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20,
+          "decay": 6
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Finds high-return stocks with potential for future price swings",
+        "risk_notes": "May be sensitive to changes in return regime",
+        "validation": {
+          "syntax_ok": false,
+          "issues": [
+            "Forbidden operator: ts_stddev"
+          ],
+          "warnings": [
+            "Potentially invalid variable: ts_stddev"
+          ],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "volatility",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "market",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Liquidity: Illiquid industry selection",
+      "fast_expression": "rank(indneutralize(volume, IndClass.industry), 10)",
+      "metadata": {
+        "region": "USA",
+        "universe": "LIQUID3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10,
+          "decay": 4
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Finds illiquid industries with potential for price dislocation",
+        "risk_notes": "May be vulnerable to market stress",
+        "validation": {
+          "syntax_ok": false,
+          "issues": [
+            "Forbidden operator: indneutralize"
+          ],
+          "warnings": [
+            "Potentially invalid variable: indneutralize"
+          ],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "liquidity",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 4,
+        "weighting": "scale",
+        "universe": "LIQUID3000"
+      }
+    },
+    {
+      "natural_spec": "Hybrid: Combining volatility and liquidity",
+      "fast_expression": "rank(ts_stddev(close, 20)) + rank(indneutralize(volume, IndClass.industry), 10)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20,
+          "decay": 6
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Captures both high-volatility and illiquid characteristics",
+        "risk_notes": "May struggle in highly trending markets",
+        "validation": {
+          "syntax_ok": false,
+          "issues": [
+            "Forbidden operator: ts_stddev",
+            "Forbidden operator: indneutralize"
+          ],
+          "warnings": [
+            "Potentially invalid variable: ts_stddev",
+            "Potentially invalid variable: indneutralize"
+          ],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "hybrid_strategy",
+        "concept": "hybrid",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 6,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Momentum: Industry-neutral high-low correlation",
+      "fast_expression": "correlation(indneutralize(high, IndClass.industry), low, 10)",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 10
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Captures industry-neutral momentum with high-low correlation",
+        "risk_notes": "May be vulnerable to sector rotation",
+        "validation": {
+          "syntax_ok": false,
+          "issues": [
+            "Forbidden operator: correlation",
+            "Forbidden operator: indneutralize"
+          ],
+          "warnings": [
+            "Potentially invalid variable: correlation",
+            "Potentially invalid variable: indneutralize"
+          ],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "momentum",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 9,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    },
+    {
+      "natural_spec": "Mean reversion: Low-vwap stock selection",
+      "fast_expression": "rank(ts_mean(vwap, 20))",
+      "metadata": {
+        "region": "USA",
+        "universe": "TOP3000",
+        "instrument_type": "Equity",
+        "config": {
+          "lookback": 20,
+          "decay": 4
+        },
+        "generation": "AI-mixed",
+        "constraints": {
+          "whitelist_only": true
+        },
+        "expected_behavior": "Finds low-vwap stocks with mean-reverting potential",
+        "risk_notes": "May be sensitive to changes in return regime",
+        "validation": {
+          "syntax_ok": true,
+          "issues": [],
+          "warnings": [],
+          "whitelist_source": "dynamic",
+          "operators_checked": 66
+        }
+      },
+      "generation_info": {
+        "type": "base_strategy",
+        "concept": "mean_reversion",
+        "complexity_added": true,
+        "worldquant_format": true
+      },
+      "sim_settings": {
+        "neutralization": "industry",
+        "decay": 4,
+        "weighting": "scale",
+        "universe": "TOP3000"
+      }
+    }
+  ]
+}

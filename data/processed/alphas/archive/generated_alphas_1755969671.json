@@ -1,0 +1,113 @@
+[
+  {
+    "alpha_id": "ai_generated_001",
+    "natural_spec": "Momentum strategy using rank and ts_rank",
+    "fast_expression": "rank(delta(close, 5)) * rank(ts_rank(volume, 20))",
+    "metadata": {
+      "region": "USA",
+      "universe": "TOP3000",
+      "instrument_type": "Equity",
+      "config": {
+        "lookback": 20,
+        "decay": 9
+      },
+      "generation": "AI-mixed",
+      "constraints": {
+        "whitelist_only": true
+      },
+      "expected_behavior": "The alpha aims to capture short-term momentum by ranking the recent price change and the longer-term trading volume trend.",
+      "risk_notes": "May be sensitive to high-volume events and short-term reversals.",
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    "generation_info": {
+      "type": "base_strategy",
+      "concept": "momentum",
+      "complexity_added": true,
+      "worldquant_format": true
+    },
+    "sim_settings": {
+      "neutralization": "industry",
+      "decay": 9,
+      "weighting": "scale",
+      "universe": "TOP3000"
+    }
+  },
+  {
+    "alpha_id": "ai_generated_002",
+    "natural_spec": "Hybrid strategy combining mean reversion and volatility",
+    "fast_expression": "scale(ts_mean(abs(delta(close, 10)), 30)) * correlation(close, ts_rank(volume, 10))",
+    "metadata": {
+      "region": "USA",
+      "universe": "TOP3000",
+      "instrument_type": "Equity",
+      "config": {
+        "lookback": 30,
+        "decay": 6
+      },
+      "generation": "AI-mixed",
+      "constraints": {
+        "whitelist_only": true
+      },
+      "expected_behavior": "The alpha combines mean reversion in price changes with a volatility signal from the trading volume trend.",
+      "risk_notes": "May be sensitive to changes in volatility regimes and mean reversion failures.",
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    "generation_info": {
+      "type": "hybrid_strategy",
+      "concept": "hybrid",
+      "complexity_added": true,
+      "worldquant_format": true
+    },
+    "sim_settings": {
+      "neutralization": "industry",
+      "decay": 6,
+      "weighting": "scale",
+      "universe": "TOP3000"
+    }
+  },
+  {
+    "alpha_id": "ai_generated_003",
+    "natural_spec": "Liquidity strategy using signedpower and decay_linear",
+    "fast_expression": "signedpower(decay_linear(volume, 10), 2) * scale(rank(delay(close, 5)))",
+    "metadata": {
+      "region": "USA",
+      "universe": "LIQUID3000",
+      "instrument_type": "Equity",
+      "config": {
+        "lookback": 10,
+        "decay": 4
+      },
+      "generation": "AI-mixed",
+      "constraints": {
+        "whitelist_only": true
+      },
+      "expected_behavior": "The alpha aims to capture liquidity signals by scaling the delayed price change and signedpower transformation of trading volume.",
+      "risk_notes": "May be sensitive to changes in market liquidity and delayed reactions.",
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    "generation_info": {
+      "type": "base_strategy",
+      "concept": "liquidity",
+      "complexity_added": true,
+      "worldquant_format": true
+    },
+    "sim_settings": {
+      "neutralization": "industry",
+      "decay": 4,
+      "weighting": "scale",
+      "universe": "LIQUID3000"
+    }
+  }
+]

@@ -1,0 +1,158 @@
+[
+  {
+    "alpha_id": "ai_gen_1755963953_01",
+    "name": "AI Generated 1755963953-01",
+    "description": "This strategy captures the relative strength of social media sentiment, normalized by a company's price-to-earnings ratio, to identify undervalued and overvalued stocks in the US market, with a focus on short-term opportunities.",
+    "region": "USA",
+    "fast_expression": "regression_neut(rank(snt_social_volume), rank(news_pe_ratio))",
+    "metadata": {
+      "generation_timestamp": 1755963953,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755963953_02",
+    "name": "AI Generated 1755963953-02",
+    "description": "Year-over-year earnings growth contrarian strategy, capturing mean-reverting signals in US equities at a 2-month horizon, normalized by market sentiment.",
+    "region": "USA",
+    "fast_expression": "zscore(mdl77_2mqf_yoychgroa)",
+    "metadata": {
+      "generation_timestamp": 1755963953,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755963953_03",
+    "name": "AI Generated 1755963953-03",
+    "description": "This strategy captures short-term trend continuation by identifying stocks with strong social volume signals over the past 20 days, signaling sustained market enthusiasm and potential future price appreciation.",
+    "region": "USA",
+    "fast_expression": "ts_returns(snt_social_volume, 20)",
+    "metadata": {
+      "generation_timestamp": 1755963953,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Momentum-based with trend following characteristics",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755963953_04",
+    "name": "AI Generated 1755963953-04",
+    "description": "Ranks US stocks by their recent 10-day high-frequency earnings estimate revisions, capturing short-term market sentiment and analyst conviction shifts.",
+    "region": "USA",
+    "fast_expression": "ts_rank(anl4_basicconafv110_high, 10)",
+    "metadata": {
+      "generation_timestamp": 1755963953,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755963953_05",
+    "name": "AI Generated 1755963953-05",
+    "description": "Mean reversion strategy that captures contrarian signals based on 40-day return deviations, normalizing extreme price movements in the US equity market.",
+    "region": "USA",
+    "fast_expression": "zscore(ts_zscore(returns, 40))",
+    "metadata": {
+      "generation_timestamp": 1755963953,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755963953_06",
+    "name": "AI Generated 1755963953-06",
+    "description": "This strategy captures short-term social sentiment momentum by ranking stocks based on their social volume over the past 20 days, identifying those with increasing popularity in the recent past.",
+    "region": "USA",
+    "fast_expression": "ts_decay_linear(rank(snt_social_volume), 20)",
+    "metadata": {
+      "generation_timestamp": 1755963953,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755963953_07",
+    "name": "AI Generated 1755963953-07",
+    "description": "Long-short strategy based on ranked differences between stock prices and their peer-group adjusted earnings multiples, with winners and losers trimmed to reduce outlier impact, capturing near-term earnings surprise and sentiment shifts.",
+    "region": "USA",
+    "fast_expression": "winsorize(regression_neut(ts_av_diff(close), rank(news_pe_ratio)), 3)",
+    "metadata": {
+      "generation_timestamp": 1755963953,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755963953_08",
+    "name": "AI Generated 1755963953-08",
+    "description": "This strategy combines a contrarian view on short-term market sentiment, as captured by news-driven VWAP rankings, with a mean-reverting perspective on medium-term earnings growth, seeking to exploit mispricings over a 2-10 month horizon.",
+    "region": "USA",
+    "fast_expression": "subtract(zscore(mdl77_2mqf_yoychgroa), ts_decay_linear(rank(news_all_vwap), 10))",
+    "metadata": {
+      "generation_timestamp": 1755963953,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755963953_09",
+    "name": "AI Generated 1755963953-09",
+    "description": "This strategy combines short-term volatility metrics with long-term fundamental analysis, capturing stocks with high recent price fluctuation relative to their average earnings yields over a 5-day horizon.",
+    "region": "USA",
+    "fast_expression": "scale(normalize(divide(ts_std_dev(anl4_adxqfv110_high, 5), add(normalize(news_pe_ratio), 1))))",
+    "metadata": {
+      "generation_timestamp": 1755963953,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Volatility-based strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755963953_10",
+    "name": "AI Generated 1755963953-10",
+    "description": "Quantitative strategy combining multiple market factors for alpha generation.",
+    "region": "USA",
+    "fast_expression": "ts_regression(anl4_ady_high)",
+    "metadata": {
+      "generation_timestamp": 1755963953,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Unknown",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755963953_11",
+    "name": "AI Generated 1755963953-11",
+    "description": "Long-term trend identification via advanced directional movement indicator (ADX), capturing strength and persistence of price movements, ranked across US securities.",
+    "region": "USA",
+    "fast_expression": "rank(ts_regression(anl4_adxqfv110_high))",
+    "metadata": {
+      "generation_timestamp": 1755963953,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755963953_12",
+    "name": "AI Generated 1755963953-12",
+    "description": "This strategy captures short-term volatility bursts in US equities by identifying assets with rapid increases in price movement over a 110-day window, signaling potential mean reversion opportunities.",
+    "region": "USA",
+    "fast_expression": "std_dev(anl4_adxqfv110_low)",
+    "metadata": {
+      "generation_timestamp": 1755963953,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Volatility-based strategy",
+      "quality_validated": true
+    }
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "alpha_id": "ai_gen_1755956562_01",
+    "name": "AI Generated 1755956562-01",
+    "description": "This strategy captures short-term trend continuations by scaling the 20-day momentum of a stock's current return on equity, adjusted by its news-based sentiment ranking, to identify companies with strong recent performance and positive market perception.",
+    "region": "USA",
+    "fast_expression": "scale(normalize(divide(ts_delta(mdl77_2dv_currroe, 20), add(rank(news_all_vwap), 1))))",
+    "metadata": {
+      "generation_timestamp": 1755956562,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Momentum-based with trend following characteristics",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755956562_02",
+    "name": "AI Generated 1755956562-02",
+    "description": "Mean reversion strategy using z-score normalization for entry signals.",
+    "region": "USA",
+    "fast_expression": "zscore(ts_std_dev(anl4_ady_low, 20))",
+    "metadata": {
+      "generation_timestamp": 1755956562,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755956562_03",
+    "name": "AI Generated 1755956562-03",
+    "description": "Mean reversion strategy using z-score normalization for entry signals.",
+    "region": "USA",
+    "fast_expression": "winsorize(regression_neut(rank(mdl77_2mqf_yoychgroa), ts_zscore(returns, 10)), 3)",
+    "metadata": {
+      "generation_timestamp": 1755956562,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755956562_04",
+    "name": "AI Generated 1755956562-04",
+    "description": "This strategy combines 20-day inventory turnover momentum with news-based price momentum, neutralizing the effect by sector to capture cross-sectional differences in inventory turnover and news-driven price movements.",
+    "region": "USA",
+    "fast_expression": "group_neutralize(divide(ts_rank(inventory_turnover, 20), add(ts_regression(news_all_vwap), 1)), sector)",
+    "metadata": {
+      "generation_timestamp": 1755956562,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755956562_05",
+    "name": "AI Generated 1755956562-05",
+    "description": "Volume-based strategy incorporating trading activity and liquidity signals.",
+    "region": "USA",
+    "fast_expression": "ts_decay_linear(ts_rank(volume, 5), 20)",
+    "metadata": {
+      "generation_timestamp": 1755956562,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755956562_06",
+    "name": "AI Generated 1755956562-06",
+    "description": "This contrarian strategy identifies undervalued US stocks with attractive dividend yields by capturing mean-reverting signals in news-driven yield distortions, with a focus on short-term dislocations.",
+    "region": "USA",
+    "fast_expression": "zscore(zscore(news_dividend_yield))",
+    "metadata": {
+      "generation_timestamp": 1755956562,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755956562_07",
+    "name": "AI Generated 1755956562-07",
+    "description": "This contrarian strategy captures undervalued stocks in the US market by combining a long-term mean reversion signal with a short-term reversal signal, where news-driven price increases are faded, and stocks with extreme returns are normalized and positioned for a bounce-back over the next 10 trading days.",
+    "region": "USA",
+    "fast_expression": "subtract(normalize(news_pe_ratio), ts_decay_linear(zscore(returns), 10))",
+    "metadata": {
+      "generation_timestamp": 1755956562,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755956562_08",
+    "name": "AI Generated 1755956562-08",
+    "description": "Mean reversion strategy using z-score normalization for entry signals.",
+    "region": "USA",
+    "fast_expression": "zscore(normalize(news_pe_ratio))",
+    "metadata": {
+      "generation_timestamp": 1755956562,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755956562_09",
+    "name": "AI Generated 1755956562-09",
+    "description": "This strategy captures short-term volatility contrarian signals by identifying assets with abnormally low fundamental value estimates, signaling potential mean reversion opportunities over the subsequent month.",
+    "region": "USA",
+    "fast_expression": "std_dev(anl4_basicconafv110_low)",
+    "metadata": {
+      "generation_timestamp": 1755956562,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Volatility-based strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755956562_10",
+    "name": "AI Generated 1755956562-10",
+    "description": "This strategy combines 20-day trend momentum with a medium-term 60-day low-price anomaly signal, neutralized by sector, to capture short-term upside while adapting to shifting industry trends.",
+    "region": "USA",
+    "fast_expression": "group_neutralize(subtract(ts_delta(mdl77_2gdna_yoychgroa, 20), ts_decay_linear(rank(ts_delta(anl4_ady_low, 60)), 10)), sector)",
+    "metadata": {
+      "generation_timestamp": 1755956562,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Momentum-based with trend following characteristics",
+      "quality_validated": true
+    }
+  }
+]

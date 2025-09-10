@@ -1,0 +1,185 @@
+[
+  {
+    "alpha_id": "ai_generated_001",
+    "natural_spec": "Momentum strategy using rank and ts_rank",
+    "fast_expression": "rank(delta(close, 5)) * rank(ts_rank(close, 20))",
+    "metadata": {
+      "region": "USA",
+      "universe": "TOP3000",
+      "instrument_type": "Equity",
+      "config": {
+        "lookback": 20,
+        "decay": 9
+      },
+      "generation": "AI-mixed",
+      "constraints": {
+        "whitelist_only": true
+      },
+      "expected_behavior": " Captures short-term momentum trend",
+      "risk_notes": "May be sensitive to short-term market volatility",
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    "generation_info": {
+      "type": "base_strategy",
+      "concept": "momentum",
+      "complexity_added": true,
+      "worldquant_format": true
+    },
+    "sim_settings": {
+      "neutralization": "industry",
+      "decay": 9,
+      "weighting": "scale",
+      "universe": "TOP3000"
+    }
+  },
+  {
+    "alpha_id": "ai_generated_002",
+    "natural_spec": "Mean reversion strategy using ts_mean and decay_linear",
+    "fast_expression": "scale(decay_linear(ts_mean(close, 30), 4) - close)",
+    "metadata": {
+      "region": "USA",
+      "universe": "TOP3000",
+      "instrument_type": "Equity",
+      "config": {
+        "lookback": 30,
+        "decay": 4
+      },
+      "generation": "AI-mixed",
+      "constraints": {
+        "whitelist_only": true
+      },
+      "expected_behavior": "Captures mean reversion opportunities",
+      "risk_notes": "May be sensitive to market regime changes",
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    "generation_info": {
+      "type": "base_strategy",
+      "concept": "mean_reversion",
+      "complexity_added": true,
+      "worldquant_format": true
+    },
+    "sim_settings": {
+      "neutralization": "industry",
+      "decay": 4,
+      "weighting": "scale",
+      "universe": "TOP3000"
+    }
+  },
+  {
+    "alpha_id": "ai_generated_003",
+    "natural_spec": "Volatility strategy using correlation and ts_stddev",
+    "fast_expression": "correlation(close, ts_stddev(close, 10))",
+    "metadata": {
+      "region": "USA",
+      "universe": "TOP3000",
+      "instrument_type": "Equity",
+      "config": {
+        "lookback": 10
+      },
+      "generation": "AI-mixed",
+      "constraints": {
+        "whitelist_only": true
+      },
+      "expected_behavior": "Captures volatility clustering",
+      "risk_notes": "May be sensitive to market stress events",
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    "generation_info": {
+      "type": "base_strategy",
+      "concept": "volatility",
+      "complexity_added": true,
+      "worldquant_format": true
+    },
+    "sim_settings": {
+      "neutralization": "market",
+      "decay": 6,
+      "weighting": "scale",
+      "universe": "TOP3000"
+    }
+  },
+  {
+    "alpha_id": "ai_generated_004",
+    "natural_spec": "Hybrid strategy combining momentum and mean reversion",
+    "fast_expression": "rank(delta(close, 5)) * scale(decay_linear(ts_mean(close, 30), 4) - close)",
+    "metadata": {
+      "region": "USA",
+      "universe": "TOP3000",
+      "instrument_type": "Equity",
+      "config": {
+        "lookback": 30,
+        "decay": 4
+      },
+      "generation": "AI-mixed",
+      "constraints": {
+        "whitelist_only": true
+      },
+      "expected_behavior": "Combines short-term momentum and long-term mean reversion",
+      "risk_notes": "May be sensitive to market regime changes and volatility",
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    "generation_info": {
+      "type": "hybrid_strategy",
+      "concept": "hybrid",
+      "complexity_added": true,
+      "worldquant_format": true
+    },
+    "sim_settings": {
+      "neutralization": "industry",
+      "decay": 6,
+      "weighting": "scale",
+      "universe": "TOP3000"
+    }
+  },
+  {
+    "alpha_id": "ai_generated_005",
+    "natural_spec": "Liquidity strategy using volume and signedpower",
+    "fast_expression": "signedpower(volume, 0.5) * rank(delta(close, 2))",
+    "metadata": {
+      "region": "USA",
+      "universe": "LIQUID3000",
+      "instrument_type": "Equity",
+      "config": {
+        "lookback": 2
+      },
+      "generation": "AI-mixed",
+      "constraints": {
+        "whitelist_only": true
+      },
+      "expected_behavior": "Captures liquidity-driven price movements",
+      "risk_notes": "May be sensitive to market liquidity shocks",
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    "generation_info": {
+      "type": "base_strategy",
+      "concept": "liquidity",
+      "complexity_added": true,
+      "worldquant_format": true
+    },
+    "sim_settings": {
+      "neutralization": "industry",
+      "decay": 4,
+      "weighting": "scale",
+      "universe": "LIQUID3000"
+    }
+  }
+]

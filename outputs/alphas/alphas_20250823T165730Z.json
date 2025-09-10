@@ -1,0 +1,173 @@
+[
+  {
+    "spec": "Short‑term momentum based on daily returns",
+    "expression": "rank(returns)",
+    "metadata": {
+      "region": "US",
+      "universe": "largecap",
+      "instrument_type": "stock",
+      "generation": "AI-mixed",
+      "constraints": "NA",
+      "validation": {
+        "syntax_ok": true,
+        "issues": []
+      }
+    },
+    "id": "9f6d6f75827a3e50"
+  },
+  {
+    "spec": "Mean reversion using 20‑day rolling mean of returns",
+    "expression": "scale(rank(returns - ts_mean(returns, 20)))",
+    "metadata": {
+      "region": "US",
+      "universe": "largecap",
+      "instrument_type": "stock",
+      "generation": "AI-mixed",
+      "constraints": "NA",
+      "validation": {
+        "syntax_ok": true,
+        "issues": []
+      }
+    },
+    "id": "9229592be160d936"
+  },
+  {
+    "spec": "Volume skewness via square‑root of volume",
+    "expression": "scale(rank(signedpower(volume, 0.5)))",
+    "metadata": {
+      "region": "US",
+      "universe": "largecap",
+      "instrument_type": "stock",
+      "generation": "AI-mixed",
+      "constraints": "NA",
+      "validation": {
+        "syntax_ok": true,
+        "issues": []
+      }
+    },
+    "id": "df6eaef1bad105ea"
+  },
+  {
+    "spec": "VWAP proximity factor",
+    "expression": "rank(close / vwap)",
+    "metadata": {
+      "region": "US",
+      "universe": "largecap",
+      "instrument_type": "stock",
+      "generation": "AI-mixed",
+      "constraints": "NA",
+      "validation": {
+        "syntax_ok": true,
+        "issues": []
+      }
+    },
+    "id": "1994250321312999"
+  },
+  {
+    "spec": "Volatility via 20‑day standard deviation of returns",
+    "expression": "rank(ts_stddev(returns, 20))",
+    "metadata": {
+      "region": "US",
+      "universe": "largecap",
+      "instrument_type": "stock",
+      "generation": "AI-mixed",
+      "constraints": "NA",
+      "validation": {
+        "syntax_ok": true,
+        "issues": []
+      }
+    },
+    "id": "b617faf32097ad65"
+  },
+  {
+    "spec": "Industry‑neutral momentum factor",
+    "expression": "indneutralize(rank(returns), IndClass.industry)",
+    "metadata": {
+      "region": "US",
+      "universe": "largecap",
+      "instrument_type": "stock",
+      "generation": "AI-mixed",
+      "constraints": "NA",
+      "validation": {
+        "syntax_ok": true,
+        "issues": []
+      },
+      "hybrid_parents": [
+        "industry_factor"
+      ]
+    },
+    "id": "4772b206c51bf5eb"
+  },
+  {
+    "spec": "Hybrid volume‑weighted momentum",
+    "expression": "scale(rank(returns)) * scale(indneutralize(volume, IndClass.industry))",
+    "metadata": {
+      "region": "US",
+      "universe": "largecap",
+      "instrument_type": "stock",
+      "generation": "AI-mixed",
+      "constraints": "NA",
+      "validation": {
+        "syntax_ok": true,
+        "issues": []
+      },
+      "hybrid_parents": [
+        "industry_factor",
+        "volume_factor"
+      ]
+    },
+    "id": "4fa2d9b69eea9730"
+  },
+  {
+    "spec": "Correlation of returns with volume modulated by volatility",
+    "expression": "correlation(returns, volume) * scale(ts_stddev(returns, 30))",
+    "metadata": {
+      "region": "US",
+      "universe": "largecap",
+      "instrument_type": "stock",
+      "generation": "AI-mixed",
+      "constraints": "NA",
+      "validation": {
+        "syntax_ok": true,
+        "issues": []
+      },
+      "hybrid_parents": [
+        "volume_factor",
+        "volatility_factor"
+      ]
+    },
+    "id": "bbd7929abb8c3690"
+  },
+  {
+    "spec": "Momentum adjusted for volatility",
+    "expression": "scale(rank(returns)) / scale(ts_stddev(returns, 20))",
+    "metadata": {
+      "region": "US",
+      "universe": "largecap",
+      "instrument_type": "stock",
+      "generation": "AI-mixed",
+      "constraints": "NA",
+      "validation": {
+        "syntax_ok": true,
+        "issues": []
+      }
+    },
+    "id": "c8a0933f8ac49e2c"
+  },
+  {
+    "spec": "Mean reversion around VWAP",
+    "expression": "scale(rank(returns - ts_mean(vwap, 10)))",
+    "metadata": {
+      "region": "US",
+      "universe": "largecap",
+      "instrument_type": "stock",
+      "generation": "AI-mixed",
+      "constraints": "NA",
+      "validation": {
+        "syntax_ok": true,
+        "issues": []
+      }
+    },
+    "id": "09ba009f4bb71492"
+  }
+]

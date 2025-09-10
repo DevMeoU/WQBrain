@@ -1,0 +1,145 @@
+[
+  {
+    "alpha_id": "ai_gen_1756149941_01",
+    "name": "AI Generated 1756149941-01",
+    "description": "This alpha strategy identifies stocks with strong capital expenditure growth over the past 20 days, and then assigns a decaying weight to this momentum signal over the subsequent 20-day period, seeking to capture sustained trends in investment-driven growth.",
+    "region": "USA",
+    "fast_expression": "ts_decay_linear(rank(ts_delta(anl4_capex_high, 20)), 20)",
+    "metadata": {
+      "generation_timestamp": 1756149941,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Momentum-based with trend following characteristics",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756149941_02",
+    "name": "AI Generated 1756149941-02",
+    "description": "This strategy captures short-term news-based momentum signals by ranking US stocks based on their recent 10-day news-related trading activity, and then applies a 20-day decay to isolate sustained trends, providing a nuanced perspective on market sentiment.",
+    "region": "USA",
+    "fast_expression": "ts_decay_linear(ts_rank(news_all_vwap, 10), 20)",
+    "metadata": {
+      "generation_timestamp": 1756149941,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756149941_03",
+    "name": "AI Generated 1756149941-03",
+    "description": "This strategy captures contrarian investment opportunities by identifying mispriced stocks in the USA, leveraging mean reversion signals derived from medium-term industry-relative earnings estimates, normalized by market sentiment.",
+    "region": "USA",
+    "fast_expression": "zscore(rank(mdl77_2mqf_indrelcroe_))",
+    "metadata": {
+      "generation_timestamp": 1756149941,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756149941_04",
+    "name": "AI Generated 1756149941-04",
+    "description": "This US-focused mean reversion strategy captures contrarian signals by identifying stocks that have deviated significantly from their recent 20-day trend, signaling potential reversals.",
+    "region": "USA",
+    "fast_expression": "ts_decay_linear(zscore(mdl77_2mqf_indrelcroe_), 20)",
+    "metadata": {
+      "generation_timestamp": 1756149941,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756149941_05",
+    "name": "AI Generated 1756149941-05",
+    "description": "This strategy captures contrarian signals by identifying stocks that have deviated from their average trading volume in the short-term, with the expectation of mean reversion over the subsequent periods. It ranks US-listed stocks based on their recent volume trends, seeking to capitalize on temporary market inefficiencies.",
+    "region": "USA",
+    "fast_expression": "rank(ts_mean(volume))",
+    "metadata": {
+      "generation_timestamp": 1756149941,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756149941_06",
+    "name": "AI Generated 1756149941-06",
+    "description": "This strategy captures relative mispricing opportunities by identifying undervalued stocks with strong medium-term earnings potential, as proxied by a 2400-day price-to-book residual, and combines it with near-term price momentum, as reflected in volume-weighted average price, to generate alpha in the US equity market.",
+    "region": "USA",
+    "fast_expression": "regression_neut(rank(mdl77_2400_pbroeresidual), rank(vwap))",
+    "metadata": {
+      "generation_timestamp": 1756149941,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756149941_07",
+    "name": "AI Generated 1756149941-07",
+    "description": "This strategy captures short-term momentum trends in the US equity market by identifying stocks with abnormally high social volume over the past 20 days, signaling potential continued price appreciation.",
+    "region": "USA",
+    "fast_expression": "zscore(ts_returns(snt_social_volume, 20))",
+    "metadata": {
+      "generation_timestamp": 1756149941,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Momentum-based with trend following characteristics",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756149941_08",
+    "name": "AI Generated 1756149941-08",
+    "description": "This strategy captures contrarian signals by identifying extreme valuation discrepancies in the USA market, as measured by the z-score of news-adjusted price-to-earnings ratio, with a focus on mean reversion over the short-term.",
+    "region": "USA",
+    "fast_expression": "zscore(news_pe_ratio)",
+    "metadata": {
+      "generation_timestamp": 1756149941,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756149941_09",
+    "name": "AI Generated 1756149941-09",
+    "description": "Contrarian signals are generated by subtracting a decayed news-based price-to-earnings ratio from a z-scored current return metric, capturing short-term mean reversion opportunities in the US market. This strategy combines a fast, news-driven contrarian view with a slower, fundamental value perspective.",
+    "region": "USA",
+    "fast_expression": "subtract(zscore(mdl77_2dv_currroe), ts_decay_linear(zscore(news_pe_ratio), 10))",
+    "metadata": {
+      "generation_timestamp": 1756149941,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756149941_10",
+    "name": "AI Generated 1756149941-10",
+    "description": "Mean reversion strategy using z-score normalization for entry signals.",
+    "region": "USA",
+    "fast_expression": "zscore(ts_mean(volume))",
+    "metadata": {
+      "generation_timestamp": 1756149941,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756149941_11",
+    "name": "AI Generated 1756149941-11",
+    "description": "This strategy captures contrarian signals by identifying extreme valuation discrepancies in the USA market, as measured by the z-score of news-adjusted price-to-earnings ratio, with a focus on mean reversion over the short-term.",
+    "region": "USA",
+    "fast_expression": "zscore(news_pe_ratio)",
+    "metadata": {
+      "generation_timestamp": 1756149941,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  }
+]

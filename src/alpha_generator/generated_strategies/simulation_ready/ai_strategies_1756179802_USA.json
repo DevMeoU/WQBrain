@@ -1,0 +1,45 @@
+[
+  {
+    "alpha_id": "ai_gen_1756179802_01",
+    "name": "AI Generated 1756179802-01",
+    "description": "Volume-based strategy incorporating trading activity and liquidity signals.",
+    "region": "USA",
+    "fast_expression": "case(>(abs(scale(ts_decay_linear(ts_rank(volume, 20), 20), ts_stddev(close, 7))), 0.7), scale(ts_decay_linear(ts_rank(volume, 20), 20), ts_stddev(close, 7)), 0)",
+    "metadata": {
+      "generation_timestamp": 1756179802,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true,
+      "robustification": {
+        "original_expression": "ts_decay_linear(ts_rank(volume, 20), 20)",
+        "robust_expression": "case(>(abs(scale(ts_decay_linear(ts_rank(volume, 20), 20), ts_stddev(close, 7))), 0.7), scale(ts_decay_linear(ts_rank(volume, 20), 20), ts_stddev(close, 7)), 0)",
+        "applied_transformations": [
+          "scale",
+          "threshold"
+        ],
+        "timestamp": 1756179817
+      },
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": [],
+        "ic_pass": true,
+        "ic_analysis": {
+          "original_ic": {
+            "mean": 0.8727020408163267,
+            "std": 0.04513574862093684,
+            "tstat": 193.350518708692,
+            "n": 100,
+            "ic_ir": 19.3350518708692
+          },
+          "robustified_ic": {
+            "mean": 0.8294684273709484,
+            "std": 0.054970690941647686,
+            "tstat": 150.89285092876915,
+            "n": 100,
+            "ic_ir": 15.089285092876914
+          },
+          "ic_improvement": -0.04323361344537835,
+          "bootstrap_pvalue": 0.0,
+          "original_rolling_ic": {
+            

@@ -1,0 +1,14 @@
+rm -rf .venv
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip setuptools wheel
+python -m pip install -r requirements.txt
+
+export LLAMA_PARSE_API_KEYS="llx-rYKXT1N6DHvtNcuCNBiOOsq9529SpE5hZnmk8Wr6QSkVmkxz,llx-sr5XX7DI2zGf5SP2dtz0qObpTU2yB5HqYPsaT9uiDOTNbdKi,llx-7dox49hb4Kx9FBEErEMqUAVaAJe7qUds2dWJ3fKnxR2DqaSV,llx-5ztppdWEa2uCC42a5ikadoIQWPTSll2L0AVCSdomedY00h5w"
+export GROQ_API_KEYS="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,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"
+export DEEPINFRA_API_KEYS="6yzkCjQGrgn50lFcJPIcKfGwZUCNLh8b,8B7CqAjEBFRR0uk8EUhGvnLIyf1UtL7N,AZFDQoVy0BL878s1pvRBTABBgM2Q4aO8,qaJk14cFI8Ye7JAAjzSnsDrBiXQxqfra"
+export OPENROUTER_API_KEYS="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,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"
+
+export DEEPINFRA_API_KEYS="YCrCszkJghLu9zFNS6exaoJJy7wdjnVQ,XVAWLdP2z7LgiLUQ0z3jt4CzeqFa2njX,BAVw4Aq0vIzA5pzbXrXF9NLENLjM2mhE,clZ8fLIqsaqSmyzcEzrpnlSF2qYfv0EO,QxQqJYGqayzdFbsMXRy0aSWvJbqQteSp"
+
+python ssrn_scraper.py --jel_code G00 --max_pages 2 --output_dir ./AlphaGenerator/ResearchPDFs --headless True

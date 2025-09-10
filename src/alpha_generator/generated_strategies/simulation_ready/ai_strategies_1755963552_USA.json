@@ -1,0 +1,106 @@
+[
+  {
+    "alpha_id": "ai_gen_1755963552_01",
+    "name": "AI Generated 1755963552-01",
+    "description": "Short-term trend identification strategy that ranks USA-listed securities based on their 10-day ADX momentum strength, capturing accelerating price movements.",
+    "region": "USA",
+    "fast_expression": "rank(ts_rank(anl4_adxqfv110_low, 10))",
+    "metadata": {
+      "generation_timestamp": 1755963552,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755963552_02",
+    "name": "AI Generated 1755963552-02",
+    "description": "This US equity strategy captures contrarian trading signals by identifying stocks with extreme returns relative to their 60-day news-driven volatility, then scaling the signals to normalize their sensitivity to market fluctuations, with a focus on mean reversion over the short-term.",
+    "region": "USA",
+    "fast_expression": "scale(normalize(regression_neut(zscore(returns), ts_std_dev(news_close_vol, 60))))",
+    "metadata": {
+      "generation_timestamp": 1755963552,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755963552_03",
+    "name": "AI Generated 1755963552-03",
+    "description": "A 20-day ranking strategy that captures stocks with strong relative price momentum while also incorporating a 10-day decay of normalized dividend yield surprises, signaling undervalued companies with improving dividend prospects in the US market.",
+    "region": "USA",
+    "fast_expression": "subtract(ts_rank(anl4_ady_low, 20), ts_decay_linear(normalize(news_dividend_yield), 10))",
+    "metadata": {
+      "generation_timestamp": 1755963552,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755963552_04",
+    "name": "AI Generated 1755963552-04",
+    "description": "This strategy captures short-term volatility signals by identifying recent 20-day linear decay in low-price volatility, signaling potential trend reversals.",
+    "region": "USA",
+    "fast_expression": "ts_decay_linear(std_dev(anl4_ady_low), 20)",
+    "metadata": {
+      "generation_timestamp": 1755963552,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Volatility-based strategy",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755963552_05",
+    "name": "AI Generated 1755963552-05",
+    "description": "This strategy captures 1-year trend momentum in US equity markets by ranking stocks based on their total returns over the past 252 days, effectively following trends and identifying winners.",
+    "region": "USA",
+    "fast_expression": "rank(ts_returns(news_close_vol, 252))",
+    "metadata": {
+      "generation_timestamp": 1755963552,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Momentum-based with trend following characteristics",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755963552_06",
+    "name": "AI Generated 1755963552-06",
+    "description": "This strategy captures contrarian signals by ranking companies in the US market based on their normalized forward return on equity (ROE) over the medium-term, expecting mean reversion to drive stock prices back to their fundamental value. By identifying undervalued companies with strong future earnings potential, the strategy aims to benefit from a reversal in market sentiment over the next 2-3 months.",
+    "region": "USA",
+    "fast_expression": "rank(zscore(mdl77_2fc_fwdroe))",
+    "metadata": {
+      "generation_timestamp": 1755963552,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755963552_07",
+    "name": "AI Generated 1755963552-07",
+    "description": "This strategy captures short-term trends by ranking stocks based on their 20-day price momentum, normalized to account for varying stock-specific volatility, to identify winners and losers in the US market.",
+    "region": "USA",
+    "fast_expression": "zscore(rank(ts_delta(anl4_ady_high, 20)))",
+    "metadata": {
+      "generation_timestamp": 1755963552,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Momentum-based with trend following characteristics",
+      "quality_validated": true
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1755963552_08",
+    "name": "AI Generated 1755963552-08",
+    "description": "This alpha strategy combines contrarian signals from news-driven sentiment reversals with mean-reverting tendencies in stock prices, capturing short-term (3-day) corrections in US stocks that deviate from their recent social media buzz and earnings expectations.",
+    "region": "USA",
+    "fast_expression": "winsorize(regression_neut(zscore(snt_social_volume), rank(news_pe_ratio)), 3)",
+    "metadata": {
+      "generation_timestamp": 1755963552,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true
+    }
+  }
+]

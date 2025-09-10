@@ -1,0 +1,346 @@
+[
+  {
+    "alpha_id": "ai_gen_1756201918_01",
+    "name": "AI Generated 1756201918-01",
+    "description": "Mean reversion strategy using z-score normalization for entry signals.",
+    "region": "USA",
+    "fast_expression": "case(>(abs(decay_linear(scale(zscore(ts_returns(snt_social_volume, 20)), ts_stddev(close, 7)), 5)), 0.7), decay_linear(scale(zscore(ts_returns(snt_social_volume, 20)), ts_stddev(close, 7)), 5), 0)",
+    "metadata": {
+      "generation_timestamp": 1756201918,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Momentum-based with trend following characteristics",
+      "quality_validated": true,
+      "robustification": {
+        "original_expression": "zscore(ts_returns(snt_social_volume, 20))",
+        "robust_expression": "case(>(abs(decay_linear(scale(zscore(ts_returns(snt_social_volume, 20)), ts_stddev(close, 7)), 5)), 0.7), decay_linear(scale(zscore(ts_returns(snt_social_volume, 20)), ts_stddev(close, 7)), 5), 0)",
+        "applied_transformations": [
+          "scale",
+          "decay_linear",
+          "threshold"
+        ],
+        "timestamp": 1756202182
+      },
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": [
+          "Validation failed: name 'np' is not defined"
+        ],
+        "ic_pass": false,
+        "ic_analysis": {}
+      }
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756201918_02",
+    "name": "AI Generated 1756201918-02",
+    "description": "This strategy identifies contrarian trading opportunities in the US market by capturing extremes in news-driven sentiment, as measured by the price-to-earnings ratio, and mean-reverts them over the short-term. It signals a potential reversal when extreme sentiment is detected, with a focus on profiting from subsequent corrections.",
+    "region": "USA",
+    "fast_expression": "case(>(abs(scale(zscore(zscore(news_pe_ratio)), ts_stddev(close, 7))), 0.7), scale(zscore(zscore(news_pe_ratio)), ts_stddev(close, 7)), 0)",
+    "metadata": {
+      "generation_timestamp": 1756201918,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true,
+      "robustification": {
+        "original_expression": "zscore(zscore(news_pe_ratio))",
+        "robust_expression": "case(>(abs(scale(zscore(zscore(news_pe_ratio)), ts_stddev(close, 7))), 0.7), scale(zscore(zscore(news_pe_ratio)), ts_stddev(close, 7)), 0)",
+        "applied_transformations": [
+          "scale",
+          "threshold"
+        ],
+        "timestamp": 1756202182
+      },
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": [
+          "Validation failed: name 'np' is not defined"
+        ],
+        "ic_pass": false,
+        "ic_analysis": {}
+      }
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756201918_03",
+    "name": "AI Generated 1756201918-03",
+    "description": "This alpha strategy combines a 5-day short-term price momentum signal with a normalized earnings estimate revision ranking, capturing the relative strength of stocks based on their recent earnings trajectory.",
+    "region": "USA",
+    "fast_expression": "case(>(abs(indneutralize(scale(normalize(regression_neut(rank(mdl77_2dv_currroe), ts_rank(vwap, 5)))), IndClass.industry)), 0.7), indneutralize(scale(normalize(regression_neut(rank(mdl77_2dv_currroe), ts_rank(vwap, 5)))), IndClass.industry), 0)",
+    "metadata": {
+      "generation_timestamp": 1756201918,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true,
+      "robustification": {
+        "original_expression": "scale(normalize(regression_neut(rank(mdl77_2dv_currroe), ts_rank(vwap, 5))))",
+        "robust_expression": "case(>(abs(indneutralize(scale(normalize(regression_neut(rank(mdl77_2dv_currroe), ts_rank(vwap, 5)))), IndClass.industry)), 0.7), indneutralize(scale(normalize(regression_neut(rank(mdl77_2dv_currroe), ts_rank(vwap, 5)))), IndClass.industry), 0)",
+        "applied_transformations": [
+          "indneutralize",
+          "threshold"
+        ],
+        "timestamp": 1756202182
+      },
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": [
+          "Validation failed: name 'np' is not defined"
+        ],
+        "ic_pass": false,
+        "ic_analysis": {}
+      }
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756201918_04",
+    "name": "AI Generated 1756201918-04",
+    "description": "Quantitative strategy combining multiple market factors for alpha generation.",
+    "region": "USA",
+    "fast_expression": "case(>(abs(indneutralize(scale(rank(ts_regression(anl4_capex_low)), ts_stddev(close, 7)), IndClass.industry)), 0.7), indneutralize(scale(rank(ts_regression(anl4_capex_low)), ts_stddev(close, 7)), IndClass.industry), 0)",
+    "metadata": {
+      "generation_timestamp": 1756201918,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true,
+      "robustification": {
+        "original_expression": "rank(ts_regression(anl4_capex_low))",
+        "robust_expression": "case(>(abs(indneutralize(scale(rank(ts_regression(anl4_capex_low)), ts_stddev(close, 7)), IndClass.industry)), 0.7), indneutralize(scale(rank(ts_regression(anl4_capex_low)), ts_stddev(close, 7)), IndClass.industry), 0)",
+        "applied_transformations": [
+          "scale",
+          "indneutralize",
+          "threshold"
+        ],
+        "timestamp": 1756202182
+      },
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": [
+          "Validation failed: name 'np' is not defined"
+        ],
+        "ic_pass": false,
+        "ic_analysis": {}
+      }
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756201918_05",
+    "name": "AI Generated 1756201918-05",
+    "description": "This strategy captures abnormal dividend yield signals in US equities, normalizing the news-driven dividend yield anomaly to exploit short-term pricing inefficiencies.",
+    "region": "USA",
+    "fast_expression": "case(>(abs(scale(normalize(news_dividend_yield), ts_stddev(close, 7))), 0.7), scale(normalize(news_dividend_yield), ts_stddev(close, 7)), 0)",
+    "metadata": {
+      "generation_timestamp": 1756201918,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Unknown",
+      "quality_validated": true,
+      "robustification": {
+        "original_expression": "normalize(news_dividend_yield)",
+        "robust_expression": "case(>(abs(scale(normalize(news_dividend_yield), ts_stddev(close, 7))), 0.7), scale(normalize(news_dividend_yield), ts_stddev(close, 7)), 0)",
+        "applied_transformations": [
+          "scale",
+          "threshold"
+        ],
+        "timestamp": 1756202182
+      },
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": [
+          "Validation failed: name 'np' is not defined"
+        ],
+        "ic_pass": false,
+        "ic_analysis": {}
+      }
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756201918_06",
+    "name": "AI Generated 1756201918-06",
+    "description": "This strategy captures short-term market sentiment by ranking US stocks based on their 60-day news-driven trading activity, signaling potential buying opportunities in most talked-about stocks and selling opportunities in those with fading news attention.",
+    "region": "USA",
+    "fast_expression": "case(>(abs(scale(ts_rank(news_all_vwap, 60), ts_stddev(close, 7))), 0.7), scale(ts_rank(news_all_vwap, 60), ts_stddev(close, 7)), 0)",
+    "metadata": {
+      "generation_timestamp": 1756201918,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Cross-sectional ranking strategy",
+      "quality_validated": true,
+      "robustification": {
+        "original_expression": "ts_rank(news_all_vwap, 60)",
+        "robust_expression": "case(>(abs(scale(ts_rank(news_all_vwap, 60), ts_stddev(close, 7))), 0.7), scale(ts_rank(news_all_vwap, 60), ts_stddev(close, 7)), 0)",
+        "applied_transformations": [
+          "scale",
+          "threshold"
+        ],
+        "timestamp": 1756202182
+      },
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": [
+          "Validation failed: name 'np' is not defined"
+        ],
+        "ic_pass": false,
+        "ic_analysis": {}
+      }
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756201918_07",
+    "name": "AI Generated 1756201918-07",
+    "description": "Captures short-term deviations in earnings expectations through a 20-day decay of linearly regressed EBITDA surprises, signaling potential profit opportunities in the US market.",
+    "region": "USA",
+    "fast_expression": "case(>(abs(scale(ts_decay_linear(ts_regression(anl4_ebitda_low), 20), ts_stddev(close, 7))), 0.7), scale(ts_decay_linear(ts_regression(anl4_ebitda_low), 20), ts_stddev(close, 7)), 0)",
+    "metadata": {
+      "generation_timestamp": 1756201918,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Unknown",
+      "quality_validated": true,
+      "robustification": {
+        "original_expression": "ts_decay_linear(ts_regression(anl4_ebitda_low), 20)",
+        "robust_expression": "case(>(abs(scale(ts_decay_linear(ts_regression(anl4_ebitda_low), 20), ts_stddev(close, 7))), 0.7), scale(ts_decay_linear(ts_regression(anl4_ebitda_low), 20), ts_stddev(close, 7)), 0)",
+        "applied_transformations": [
+          "scale",
+          "threshold"
+        ],
+        "timestamp": 1756202182
+      },
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": [
+          "Validation failed: name 'np' is not defined"
+        ],
+        "ic_pass": false,
+        "ic_analysis": {}
+      }
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756201918_08",
+    "name": "AI Generated 1756201918-08",
+    "description": "60-day capital expenditures momentum strategy that identifies undervalued US stocks with strong recent investment growth, signaling potential future performance.",
+    "region": "USA",
+    "fast_expression": "case(>(abs(decay_linear(scale(ts_returns(anl4_capex_low, 60), ts_stddev(close, 7)), 5)), 0.7), decay_linear(scale(ts_returns(anl4_capex_low, 60), ts_stddev(close, 7)), 5), 0)",
+    "metadata": {
+      "generation_timestamp": 1756201918,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Momentum-based with trend following characteristics",
+      "quality_validated": true,
+      "robustification": {
+        "original_expression": "ts_returns(anl4_capex_low, 60)",
+        "robust_expression": "case(>(abs(decay_linear(scale(ts_returns(anl4_capex_low, 60), ts_stddev(close, 7)), 5)), 0.7), decay_linear(scale(ts_returns(anl4_capex_low, 60), ts_stddev(close, 7)), 5), 0)",
+        "applied_transformations": [
+          "scale",
+          "decay_linear",
+          "threshold"
+        ],
+        "timestamp": 1756202182
+      },
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": [
+          "Validation failed: name 'np' is not defined"
+        ],
+        "ic_pass": false,
+        "ic_analysis": {}
+      }
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756201918_09",
+    "name": "AI Generated 1756201918-09",
+    "description": "40-day news-driven momentum contrarian signals, normalized by sector and adjusted for company-specific earnings revisions, aiming to capture short-term mean reversion opportunities in the US market.",
+    "region": "USA",
+    "fast_expression": "case(>(abs(scale(group_neutralize(divide(ts_zscore(news_close_vol, 40), add(rank(mdl77_2dv_currroe), 1)), sector), ts_stddev(close, 7))), 0.7), scale(group_neutralize(divide(ts_zscore(news_close_vol, 40), add(rank(mdl77_2dv_currroe), 1)), sector), ts_stddev(close, 7)), 0)",
+    "metadata": {
+      "generation_timestamp": 1756201918,
+      "generation_type": "hybrid_strategy",
+      "expected_behavior": "Mean reversion with contrarian signals",
+      "quality_validated": true,
+      "robustification": {
+        "original_expression": "group_neutralize(divide(ts_zscore(news_close_vol, 40), add(rank(mdl77_2dv_currroe), 1)), sector)",
+        "robust_expression": "case(>(abs(scale(group_neutralize(divide(ts_zscore(news_close_vol, 40), add(rank(mdl77_2dv_currroe), 1)), sector), ts_stddev(close, 7))), 0.7), scale(group_neutralize(divide(ts_zscore(news_close_vol, 40), add(rank(mdl77_2dv_currroe), 1)), sector), ts_stddev(close, 7)), 0)",
+        "applied_transformations": [
+          "scale",
+          "threshold"
+        ],
+        "timestamp": 1756202182
+      },
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": [
+          "Validation failed: name 'np' is not defined"
+        ],
+        "ic_pass": false,
+        "ic_analysis": {}
+      }
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756201918_10",
+    "name": "AI Generated 1756201918-10",
+    "description": "Quantitative strategy combining multiple market factors for alpha generation.",
+    "region": "USA",
+    "fast_expression": "case(>(abs(scale(ts_av_diff(news_close_vol), ts_stddev(close, 7))), 0.7), scale(ts_av_diff(news_close_vol), ts_stddev(close, 7)), 0)",
+    "metadata": {
+      "generation_timestamp": 1756201918,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Volatility-based strategy",
+      "quality_validated": true,
+      "robustification": {
+        "original_expression": "ts_av_diff(news_close_vol)",
+        "robust_expression": "case(>(abs(scale(ts_av_diff(news_close_vol), ts_stddev(close, 7))), 0.7), scale(ts_av_diff(news_close_vol), ts_stddev(close, 7)), 0)",
+        "applied_transformations": [
+          "scale",
+          "threshold"
+        ],
+        "timestamp": 1756202182
+      },
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": [
+          "Validation failed: name 'np' is not defined"
+        ],
+        "ic_pass": false,
+        "ic_analysis": {}
+      }
+    }
+  },
+  {
+    "alpha_id": "ai_gen_1756201918_11",
+    "name": "AI Generated 1756201918-11",
+    "description": "This strategy captures volatility-based signals by identifying companies in the USA with anomalously low capital expenditure growth rates, as measured by their standard deviation over an extended period, suggesting potential undervaluation or mispricing opportunities.",
+    "region": "USA",
+    "fast_expression": "case(>(abs(scale(std_dev(anl4_capex_low), ts_stddev(close, 7))), 0.7), scale(std_dev(anl4_capex_low), ts_stddev(close, 7)), 0)",
+    "metadata": {
+      "generation_timestamp": 1756201918,
+      "generation_type": "base_strategy",
+      "expected_behavior": "Volatility-based strategy",
+      "quality_validated": true,
+      "robustification": {
+        "original_expression": "std_dev(anl4_capex_low)",
+        "robust_expression": "case(>(abs(scale(std_dev(anl4_capex_low), ts_stddev(close, 7))), 0.7), scale(std_dev(anl4_capex_low), ts_stddev(close, 7)), 0)",
+        "applied_transformations": [
+          "scale",
+          "threshold"
+        ],
+        "timestamp": 1756202182
+      },
+      "validation": {
+        "syntax_ok": true,
+        "issues": [],
+        "warnings": [
+          "Validation failed: name 'np' is not defined"
+        ],
+        "ic_pass": false,
+        "ic_analysis": {}
+      }
+    }
+  }
+]
